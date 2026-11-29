@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Теннис с нуля: дневник игрока</title>
+<meta name="description" content="Прототип приложения для первого года в теннисе: расписание, дневник тренировок, домашка от тренера, прогресс, счёт матча и учебник.">
+<meta name="theme-color" content="#1F4E9C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Теннис">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Теннис с нуля: дневник игрока">
+<meta property="og:description" content="Расписание, дневник тренировок, домашка от тренера, прогресс, счёт матча и учебник в одном месте. Прототип.">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F4E9C'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23DDF03B'/%3E%3Cpath d='M18 21c9 6 9 16 0 22M46 21c-9 6-9 16 0 22' fill='none' stroke='%231F4E9C' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Sofia+Sans+Extra+Condensed:wght@800;900&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same language as the textbook: court surfaces, square corners, white 2px lines,
+     the yellow ball marks whatever is live or selected. */
+  --hard:#1F4E9C; --grass:#1E6A45; --clay:#B4502D; --ball:#DDF03B; --line:#FAFBF6; --ink:#0E2238;
+  --hard-a:#1F4E9C; --grass-a:#1B6240; --clay-a:#A2441F;
+  --bg:#F2F4EF; --panel:#FFFFFF; --text:#0E2238; --muted:#4D5F75; --rule:rgba(14,34,56,.16); --focus:#0E2238;
+  --chart:#1A7F4E; --chart-2:#B9D9C6;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --gut:16px; --tabs:60px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --hard:#1C478F; --grass:#1B5F3F; --clay:#A34728;
+    --hard-a:#9CBDF6; --grass-a:#8BD4AC; --clay-a:#F3A886;
+    --bg:#0A1828; --panel:#122740; --text:#E9EFF3; --muted:#9DB0C2; --rule:rgba(233,239,243,.18); --focus:#DDF03B;
+    --chart:#3DB879; --chart-2:#1D4634;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --hard:#1C478F; --grass:#1B5F3F; --clay:#A34728;
+  --hard-a:#9CBDF6; --grass-a:#8BD4AC; --clay-a:#F3A886;
+  --bg:#0A1828; --panel:#122740; --text:#E9EFF3; --muted:#9DB0C2; --rule:rgba(233,239,243,.18); --focus:#DDF03B;
+  --chart:#3DB879; --chart-2:#1D4634;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+svg{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:0}
+a{color:var(--hard-a);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0 0 12px}
+strong,b{font-weight:600}
+
+.s-hard{--field:var(--hard)}
+.s-grass{--field:var(--grass)}
+.s-clay{--field:var(--clay)}
+.field{background:var(--field);color:var(--line);--focus:var(--ball)}
+
+/* controls shared with the textbook */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:600;font-size:16px;text-decoration:none;border-radius:0;line-height:1.15;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn--ball{background:var(--ball);border-color:var(--ball);color:var(--ink)}
+.btn--solid{background:var(--text);border-color:var(--text);color:var(--bg)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn--sm{min-height:40px;padding:0 12px;font-size:14.5px}
+.btn--wide{width:100%}
+.btn svg{width:18px;height:18px;flex:none}
+.seg{display:flex;border:2px solid currentColor}
+.seg>button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 6px;border:0;border-left:2px solid currentColor;background:transparent;font-weight:500;font-size:14.5px;line-height:1.15;border-radius:0}
+.seg>button:first-child{border-left:0}
+.seg>button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.field .seg>button[aria-pressed="true"]{background:var(--line);color:var(--field)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut)*-1);padding:2px var(--gut) 4px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 13px;border:2px solid currentColor;background:transparent;font-weight:500;font-size:14.5px;white-space:nowrap;border-radius:0}
+.chip[aria-pressed="true"]{background:var(--ball);border-color:var(--ball);color:var(--ink)}
+.link{border:0;background:none;padding:0;color:var(--hard-a);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.field .link{color:inherit}
+
+/* ---------- shell ---------- */
+#app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative}
+@media (min-width:560px){body{background:color-mix(in srgb,var(--bg) 86%,var(--text))}#app{box-shadow:0 0 0 2px var(--text)}}
+
+.hd{padding:calc(14px + env(safe-area-inset-top)) var(--gut) 26px;position:relative}
+.hd::after{content:"";position:absolute;left:var(--gut);right:var(--gut);bottom:11px;height:2px;background:var(--line)}
+.hd::before{content:"";position:absolute;left:50%;bottom:1px;width:2px;height:10px;background:var(--line)}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hd-t{font:900 clamp(54px,17.5vw,86px)/.86 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0;text-wrap:balance;min-width:0}
+.hd-t.long{font-size:clamp(44px,14vw,70px)}
+.hd-sub{margin:8px 0 0;font-size:16px;font-weight:500}
+.hd-more{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--line);background:transparent;color:var(--line);margin-top:2px}
+.hd-more svg{width:22px;height:22px}
+.hd-act{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+
+.scr{flex:1;padding:6px var(--gut) 28px}
+.sec{margin-top:26px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}
+.sec-h h2{font:800 28px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0}
+.sec-h .link{font-size:14.5px;white-space:nowrap}
+.empty{border:2px dashed var(--rule);padding:14px;color:var(--muted);font-size:15px}
+.empty p:last-child{margin-bottom:0}
+.note{font-size:14px;line-height:1.42;color:var(--muted);margin:8px 0 0}
+.field .note{color:inherit;opacity:.8}
+
+/* ---------- tab bar: the ball sits on the line above the live tab ---------- */
+.tabs{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:2px solid var(--text);padding-bottom:env(safe-area-inset-bottom)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--tabs);padding:9px 2px 7px;border:0;background:none;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.1}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--text);font-weight:600}
+.tabs-ball{position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ball);border:2px solid var(--text);pointer-events:none;transition:left .32s cubic-bezier(.3,.9,.3,1)}
+@media (prefers-reduced-motion:reduce){.tabs-ball{transition:none}}
+
+/* ---------- next session: drawn like a service box ---------- */
+.nx{border:2px solid var(--line);padding:12px 14px 14px;margin-top:16px}
+.nx-ty{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.nx-when{font:900 clamp(40px,12.4vw,56px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:6px 0 6px}
+.nx-meta{margin:0;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.nx-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nx-act .btn{flex:1 1 130px}
+.nx--empty p{margin:0 0 10px;font-weight:500}
+
+/* week strip: a baseline with seven marks */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;border-top:2px solid var(--line);position:relative}
+.wk-d{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:0;font-size:12.5px;line-height:1;position:relative}
+.wk-d::before{content:"";width:2px;height:8px;background:var(--line);opacity:.9}
+.wk-d i{width:16px;height:16px;border-radius:50%;border:2px solid transparent;display:block}
+.wk-d i.pl{border-color:var(--line)}
+.wk-d i.dn{background:var(--ball);border-color:var(--ball)}
+.wk-d i.ms{border-color:var(--line);border-style:dashed;opacity:.7}
+.wk-d.td span{font-weight:600;border-bottom:2px solid var(--ball);padding-bottom:1px}
+.wk-d span{text-transform:lowercase;opacity:.92}
+
+/* ---------- rows ---------- */
+.rows{border-top:2px solid var(--text)}
+.row{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;color:inherit}
+.row-d{text-align:center;line-height:1}
+.row-d b{display:block;font:900 32px/.88 var(--display)}
+.row-d span{font-size:12.5px;color:var(--muted)}
+.row-b{min-width:0}
+.row-t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;line-height:1.25;flex-wrap:wrap}
+.row-m{display:block;font-size:14px;line-height:1.38;color:var(--muted);margin:2px 0 0;overflow-wrap:anywhere}
+.row-m.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-b{display:block}
+.row-m b{color:var(--text)}
+.row-r{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;white-space:nowrap}
+.row-r svg{width:18px;height:18px}
+.ty-m{width:11px;height:11px;flex:none;background:var(--tyc,var(--text));display:inline-block}
+.field .ty-m{background:var(--line)}
+.t-lesson{--tyc:var(--hard-a)} .t-match{--tyc:var(--clay-a)} .t-solo{--tyc:var(--grass-a)} .t-fit{--tyc:var(--muted)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 7px;border:1.5px solid currentColor;line-height:1.3;white-space:nowrap}
+.tag--win{background:var(--ball);border-color:var(--ball);color:var(--ink)}
+.grp{font-size:13.5px;font-weight:600;color:var(--muted);margin:18px 0 4px}
+.grp:first-child{margin-top:0}
+
+/* pending prompt */
+.ask{border-left:4px solid var(--clay-a);padding:4px 0 4px 12px;margin:0 0 12px}
+.ask p{margin:0 0 8px;font-weight:500}
+.ask-act{display:flex;gap:8px;flex-wrap:wrap}
+
+/* checklist */
+.chk{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.36;cursor:pointer}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk-box{width:26px;height:26px;border:2px solid var(--text);display:block;position:relative;background:var(--panel)}
+.chk input:checked+.chk-box{background:var(--ball);border-color:var(--ink)}
+.chk input:checked+.chk-box::after{content:"";position:absolute;left:7px;top:1px;width:7px;height:14px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(40deg)}
+.chk input:focus-visible+.chk-box{outline:3px solid var(--focus);outline-offset:2px}
+.chk input:checked~.chk-t{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.chk-t small{display:inline-block;width:100%;font-size:13px;color:var(--muted);text-decoration:none}
+.chk-x{border:0;background:none;color:var(--muted);width:32px;height:28px;display:grid;place-items:center;margin-right:-6px}
+.chk-x svg{width:16px;height:16px}
+
+/* plan */
+.pbar{display:flex;gap:3px;margin:8px 0 0}
+.pbar i{flex:1;height:8px;background:var(--rule)}
+.pbar i.on{background:var(--chart)}
+.pbar i.gap{margin-left:5px}
+.st{border-bottom:1px solid var(--rule)}
+.st summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:11px 0}
+.st summary::-webkit-details-marker{display:none}
+.st-w{font:900 30px/.9 var(--display);white-space:nowrap}
+.st-w small{display:block;font:400 12.5px/1.2 var(--body);color:var(--muted)}
+.st-t{font-weight:600;line-height:1.25}
+.st-n{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.st[open] summary{border-bottom:1px solid var(--rule)}
+.st-b{padding:8px 0 4px 0}
+.st-b>p{font-size:14.5px;color:var(--muted);margin:0 0 4px}
+.st .chk:last-child{border-bottom:0}
+
+/* big numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--text);border-bottom:1px solid var(--rule)}
+.nums>div{padding:10px 8px 10px 0}
+.nums>div+div{border-left:1px solid var(--rule);padding-left:10px}
+.nums b{display:block;font:900 clamp(40px,12.6vw,54px)/.9 var(--display);white-space:nowrap}
+.nums b small{font:800 .46em/1 var(--display)}
+.nums span{display:block;font-size:13px;line-height:1.3;color:var(--muted);margin-top:4px}
+
+/* chart */
+.ch{margin-top:6px;position:relative}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ch-bar{fill:var(--chart)}
+.ch-bar.zero{fill:var(--rule)}
+.ch-hit{fill:transparent}
+.ch-ax{stroke:var(--text);stroke-width:2}
+.ch-grid{stroke:var(--rule);stroke-width:1}
+.ch-l{font:500 11.5px/1 var(--body);fill:var(--muted)}
+.ch-v{font:600 12.5px/1 var(--body);fill:var(--text)}
+.ch-tip{position:absolute;top:0;left:0;background:var(--text);color:var(--bg);font-size:13px;font-weight:500;line-height:1.3;padding:6px 9px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .12s}
+.ch-tip.on{opacity:1}
+details.tbl{margin-top:6px}
+details.tbl summary{font-size:14px;color:var(--muted);cursor:pointer;padding:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px}
+table.t th,table.t td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+table.t th{font-size:13px;color:var(--muted);font-weight:600}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* skills meter */
+.sk{display:grid;grid-template-columns:minmax(92px,1fr) 124px auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.sk-n{font-weight:600;line-height:1.2}
+.sk-n small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.sk-m{display:flex;gap:3px}
+.sk-m i{flex:1;height:14px;background:var(--rule)}
+.sk-m i.on{background:var(--chart)}
+.sk-m i.half{background:linear-gradient(90deg,var(--chart) 50%,var(--rule) 50%)}
+.sk-d{font-size:13.5px;font-weight:600;white-space:nowrap;min-width:44px;text-align:right}
+
+/* ---------- sheets ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,16,28,0);transition:background .2s}
+.sheet-bg.on{background:rgba(6,16,28,.6)}
+.sheet{width:100%;max-width:520px;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;background:var(--bg);border-top:4px solid var(--ball);transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.sheet-bg.on .sheet{transform:none}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet-bg{transition:none}}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px var(--gut) 8px}
+.sh-t{font:800 32px/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;min-width:0}
+.sh-x{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--text);background:none}
+.sh-x svg{width:20px;height:20px}
+.sh-b{padding:6px var(--gut) 18px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.sh-f{padding:10px var(--gut) calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--text);display:flex;gap:8px;background:var(--bg)}
+.sh-f .btn{flex:1}
+.sh-f .btn.narrow{flex:0 0 auto}
+
+/* forms */
+.f{display:block;margin:0 0 16px}
+.f>.f-l{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inp{width:100%;min-height:48px;padding:0 12px;border:2px solid var(--text);background:var(--panel);border-radius:0;font-size:16px;-webkit-appearance:none;appearance:none}
+textarea.inp{padding:10px 12px;min-height:84px;line-height:1.4;resize:vertical}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 12px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.inp::placeholder{color:var(--muted);opacity:.85}
+.step{display:grid;grid-template-columns:48px 1fr 48px;border:2px solid var(--text);background:var(--panel)}
+.step button{border:0;background:none;min-height:44px;font-size:22px;font-weight:600}
+.step output{display:grid;place-items:center;font-weight:600;border-left:2px solid var(--text);border-right:2px solid var(--text)}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--text)}
+.rate button{min-height:42px;border:0;border-left:2px solid var(--text);background:var(--panel);font-weight:600}
+.rate button:first-child{border-left:0}
+.rate button[aria-pressed="true"]{background:var(--ball);color:var(--ink)}
+.rate-cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px}
+.rt{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.rt>span{font-weight:600;font-size:15px}
+.addline{display:grid;grid-template-columns:1fr auto;gap:8px}
+.lst{list-style:none;margin:0 0 8px;padding:0}
+.lst li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.36}
+.lst li small{display:block;color:var(--muted);font-size:13px}
+.danger{color:var(--clay-a)}
+.linkbox{display:grid;gap:8px;margin-top:4px}
+.linkbox .inp{font-size:13.5px;color:var(--muted)}
+.dl{margin:0 0 14px;border-top:2px solid var(--text)}
+.dl>div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.36}
+.dl dt{color:var(--muted);font-size:14px}
+.dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.big{font:900 clamp(40px,12vw,54px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:2px 0 10px}
+.lead{font-size:16.5px;line-height:1.42;font-weight:500;margin:0 0 14px;overflow-wrap:anywhere}
+
+/* score */
+.sb{margin:0 calc(var(--gut)*-1);padding:14px var(--gut) 16px}
+.dm{display:block;height:34px;width:auto}
+.dm circle{fill:#fff;fill-opacity:.11;transition:fill .16s,fill-opacity .16s}
+.dm circle.on{fill:var(--ball);fill-opacity:1}
+.tb-board{background:rgba(0,0,0,.36);padding:10px 14px 14px;display:grid;gap:9px}
+.tb-row{display:grid;grid-template-columns:1fr 36px 36px 60px;gap:14px;align-items:center}
+.tb-head{font-size:12.5px;opacity:.8}
+.tb-head span{text-align:right}
+.tb-name{font:800 clamp(21px,6.7vw,27px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
+.tb-srv{width:11px;height:11px;border-radius:50%;background:var(--ball);opacity:0;flex:none;transition:opacity .2s}
+.tb-srv.on{opacity:1}
+.tb-row .dm{justify-self:end}
+.sb-call{font:900 38px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:14px 0 2px;min-height:38px}
+.sb-note{font-size:14.5px;line-height:1.4;min-height:2.8em;margin:0 0 12px;opacity:.92}
+.sb-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sb-btns .btn{min-height:64px;font-size:17px;padding:0 8px}
+.sets{display:grid;gap:8px;margin-bottom:8px}
+.set{display:grid;grid-template-columns:54px 1fr 1fr auto;gap:8px;align-items:center}
+.set>span{font-weight:600;font-size:14.5px}
+.set .step{grid-template-columns:38px 1fr 38px}
+.set .step button{min-height:42px}
+.set-x{border:0;background:none;width:32px;height:40px;display:grid;place-items:center;color:var(--muted)}
+.set-x svg{width:16px;height:16px}
+.set-h{display:grid;grid-template-columns:54px 1fr 1fr 32px;gap:8px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+
+/* book */
+.bk{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;color:inherit}
+.bk-n{font:900 34px/.9 var(--display);color:var(--muted)}
+.bk.done .bk-n{color:var(--chart)}
+.bk-b{display:block;min-width:0}
+.bk-b b{display:block;font-size:16px;line-height:1.25}
+.bk-b small{display:block;font-size:13.5px;line-height:1.36;color:var(--muted);margin-top:1px}
+.bk-m{font-size:13px;color:var(--muted);white-space:nowrap}
+.bk.done .bk-m{color:var(--chart);font-weight:600}
+.reader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.reader-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;border-bottom:2px solid var(--text);max-width:100%}
+.reader-bar b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader iframe{flex:1;border:0;width:100%;background:var(--bg)}
+
+.toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-12px);background:var(--text);color:var(--bg);padding:10px 14px;font-size:14.5px;font-weight:500;z-index:90;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ball);color:var(--ink);padding:8px var(--gut);font-size:14px;font-weight:500;line-height:1.3}
+.demo-bar button{border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0;white-space:nowrap}
+.menu{display:grid;border-top:2px solid var(--text)}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:6px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;font-size:16px;font-weight:500}
+.menu button small{display:block;font-size:13.5px;font-weight:400;color:var(--muted);line-height:1.34}
+.menu button svg{width:18px;height:18px;color:var(--muted);flex:none}
+ul.pts{margin:0 0 14px;padding:0;list-style:none}
+ul.pts>li{position:relative;padding-left:20px;margin:0 0 7px;font-size:15px;line-height:1.4}
+ul.pts>li::before{content:"";position:absolute;left:0;top:.7em;width:11px;height:2px;background:var(--text)}
+.chk--goal input:checked~.chk-t{color:inherit;text-decoration:none}
+.chk--goal{grid-template-columns:28px 1fr}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Приложению нужен JavaScript.</noscript>
+<script>
+(function(){
+'use strict';
+/* ---- 00-core.js ---- */
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => Array.from(r.querySelectorAll(q));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function setA(e, a) {
+  if (!a) return e;
+  for (const k in a) {
+    const v = a[k];
+    if (v == null || v === false) continue;
+    if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  return e;
+}
+function addK(e, kids) {
+  for (const k of kids.flat(4)) {
+    if (k == null || k === false) continue;
+    e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+  return e;
+}
+const h = (tag, a, ...kids) => addK(setA(document.createElement(tag), a), kids);
+const s = (tag, a, ...kids) => addK(setA(document.createElementNS(SVGNS, tag), a), kids);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const RMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const reduced = () => RMQ.matches;
+const ru = (n, d = 1) => Number(n).toFixed(d).replace('.', ',').replace('-', '−');
+const ruH = n => (Math.round(n * 10) % 10 === 0 ? String(Math.round(n)) : ru(n, 1));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const plural = (n, a, b, c) => { const n10 = n % 10, n100 = n % 100; return n10 === 1 && n100 !== 11 ? a : (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? b : c); };
+const cap = str => (str ? str[0].toUpperCase() + str.slice(1) : str);
+
+/* ---------- dates (local time, weeks start on Monday) ---------- */
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+function parseD(ds, ts) {
+  const [y, m, d] = String(ds).split('-').map(Number);
+  const [hh, mm] = String(ts || '00:00').split(':').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1, hh || 0, mm || 0);
+}
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dayDiff = (a, b) => Math.round((day0(a) - day0(b)) / 864e5);
+const weekStart = d => addDays(day0(d), -((d.getDay() + 6) % 7));
+const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+const WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+const WDA = ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в субботу'];
+const MONS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+function relDay(ds) {
+  const n = dayDiff(parseD(ds), new Date());
+  return n === 0 ? 'сегодня' : n === 1 ? 'завтра' : n === 2 ? 'послезавтра' : n === -1 ? 'вчера' : null;
+}
+const fmtDay = ds => { const d = parseD(ds); return d.getDate() + ' ' + MON[d.getMonth()]; };
+const fmtDayW = ds => { const d = parseD(ds); return WD[d.getDay()] + ', ' + d.getDate() + ' ' + MON[d.getMonth()]; };
+const fmtWhen = ds => relDay(ds) || fmtDayW(ds);
+function fmtDur(min) {
+  if (min < 60) return min + ' мин';
+  const hh = Math.floor(min / 60), mm = min % 60;
+  return mm ? hh + ' ч ' + mm + ' мин' : hh + ' ч';
+}
+
+/* ---------- storage: everything stays in this browser ---------- */
+const KEY = 'tennis-app-v1', BOOK_KEY = 'tennis-s-nulya-v1';
+const blank = () => ({ v: 1, demo: false, started: false, profile: { name: '', hand: 'R' }, sessions: [], homework: [], plan: {}, seen: {} });
+let DB = blank();
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 1) DB = Object.assign(blank(), d); } catch (e) { /* storage unavailable: work in memory */ }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* keep in memory */ } }
+const bookGet = () => { try { return JSON.parse(localStorage.getItem(BOOK_KEY) || '{}') || {}; } catch (e) { return {}; } };
+function bookSet(k, v) { try { const d = bookGet(); d[k] = v; localStorage.setItem(BOOK_KEY, JSON.stringify(d)); } catch (e) { /* textbook storage unavailable */ } }
+
+/* ---------- links that carry their own data (no server in the prototype) ---------- */
+function enc(o) {
+  const bytes = new TextEncoder().encode(JSON.stringify(o));
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function dec(str) {
+  try {
+    const b = atob(String(str).replace(/-/g, '+').replace(/_/g, '/'));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+  } catch (e) { return null; }
+}
+const linkFor = o => location.href.split('#')[0] + '#x=' + enc(o);
+
+/* ---------- toast, copy, share ---------- */
+let toastT = 0;
+function toast(msg) {
+  let t = $('#toast');
+  if (!t) { t = h('div', { id: 'toast', class: 'toast', role: 'status' }); document.body.append(t); }
+  t.textContent = msg;
+  void t.offsetWidth;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 2600);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    try {
+      const ta = h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0' });
+      ta.value = text; document.body.append(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e2) { return false; }
+  }
+}
+function download(name, mime, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = h('a', { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* ---- 10-data.js ---- */
+/* ---------- vocabulary ---------- */
+const TYPES = {
+  lesson: { t: 'С тренером', l: 'Занятие с тренером' },
+  match: { t: 'Игра', l: 'Игра на счёт' },
+  solo: { t: 'Сам', l: 'Самостоятельно' },
+  fit: { t: 'ОФП', l: 'Физподготовка' }
+};
+const SKILLS = [['fh', 'Форхенд'], ['bh', 'Бэкхенд'], ['sv', 'Подача'], ['rt', 'Приём'], ['vl', 'С лёта'], ['ft', 'Ноги'], ['tc', 'Тактика'], ['sc', 'Игра на счёт']];
+const SKILL = Object.fromEntries(SKILLS);
+const FEEL = ['лёгкая', 'умеренная', 'рабочая', 'тяжёлая', 'на пределе'];
+
+/* same twelve-week plan and the same ids as chapter 8 of the textbook */
+const ST = [
+  { w: '1–2', t: 'Мяч и ракетка', d: 'Привыкнуть к хвату, длине ракетки и отскоку. Мини-теннис в квадратах подачи.', g: ['30 набиваний вниз и 30 вверх без потери мяча', '10 форхендов подряд в корт с мяча, который накидывает тренер', '10 ударов подряд в мини-теннисе'] },
+  { w: '3–4', t: 'Два удара', d: 'Форхенд и бэкхенд с отскока, поворот корпуса, возврат в готовность.', g: ['10 бэкхендов подряд в корт с накида', '10 ударов в мини-теннисе, чередуя форхенд и бэкхенд', 'Разножка перед каждым ударом без напоминания'] },
+  { w: '5–6', t: 'С задней линии', d: 'Глубина и запас над сеткой. Начало подачи: подброс и удар из трофейной позиции.', g: ['Розыгрыш из 6 ударов с задней линии с тренером', '8 подбросов из 10 падают на ракетку у ноги', '5 подач из 10 в квадрат из трофейной позиции'] },
+  { w: '7–8', t: 'Подача и приём', d: 'Полное движение подачи, приём, первые удары с лёта.', g: ['6 подач из 10 в квадрат полным движением', '6 приёмов из 10 возвращаются в корт', '10 ударов с лёта подряд с накида'] },
+  { w: '9–10', t: 'Счёт', d: 'Игра на счёт: тай-брейки и короткие сеты. Привычка называть счёт и меняться сторонами.', g: ['Сыгран тай-брейк до 7 с правильной сменой подачи', 'Не больше двух двойных ошибок за гейм на своей подаче', 'Розыгрыш из 10 ударов с задней линии'] },
+  { w: '11–12', t: 'Первый сет', d: 'Сет целиком. Тактика из шестой главы: кросс, запас над сеткой, возврат в позицию.', g: ['Сыгран сет до 6 геймов', 'В половине своих геймов на подаче нет двойных ошибок', 'После каждого удара возвращаюсь в позицию'] }
+];
+const PLAN_TOTAL = ST.reduce((n, x) => n + x.g.length, 0);
+
+const DRILL_CAT = [['home', 'Дома'], ['wall', 'У стенки'], ['two', 'Вдвоём'], ['solo', 'Один на корте']];
+const DRILLS = [
+  ['home', 'Набивание континентальным хватом: мяч вниз о землю, потом вверх на струнах', '50 подряд каждым способом'],
+  ['home', 'Набивание вверх обеими сторонами струн: ладонь вверх, ладонь вниз', '30 подряд'],
+  ['home', 'Удары в воздух перед зеркалом, по фазам, с остановкой в точке контакта', '3 подхода по 15'],
+  ['home', 'Подброс: ракетка лежит на полу у передней ноги, мяч падает на струны', '8 из 10'],
+  ['wall', 'Форхенд о стенку с отскока, выше черты на высоте сетки', '20 подряд'],
+  ['wall', 'Чередование о стенку: форхенд, бэкхенд, форхенд', '20 подряд'],
+  ['wall', 'С лёта о стенку с двух метров, без замаха', '20 подряд'],
+  ['two', 'Мини-теннис в квадратах подачи с полным поворотом плеч', '20 ударов подряд на двоих'],
+  ['two', 'Кросс с задней линии, вторая половина корта закрыта', 'рекорд ударов подряд'],
+  ['two', 'Один у сетки, второй с задней линии возвращает в руки', '10 ударов без ошибки'],
+  ['two', 'Подача и приём по десять подач', '6 из 10'],
+  ['two', 'Тай-брейк до семи с правильной сменой подачи', '2–3 за встречу'],
+  ['solo', 'Подача по квадратам: десять в правый, десять в левый', '6 из 10 в каждый'],
+  ['solo', 'С собственного накида кроссом в дальний угол', '20 форхендов, 20 бэкхендов']
+];
+
+const CH = [
+  { id: 'court', t: 'Корт', d: 'Линии, зоны и размеры.', m: '6 мин' },
+  { id: 'score', t: 'Счёт', d: 'Откуда 15, 30, 40, «ровно» и тай-брейк.', m: '8 мин' },
+  { id: 'rules', t: 'Правила', d: 'Подача, заступ, лет, мяч на линии.', m: '8 мин' },
+  { id: 'grips', t: 'Хваты', d: 'Восемь граней ручки и шесть хватов.', m: '6 мин' },
+  { id: 'strokes', t: 'Удары', d: 'Форхенд, бэкхенд, подача и удар с лёта по фазам.', m: '12 мин' },
+  { id: 'footwork', t: 'Ноги и тактика', d: 'Разножка, возврат в позицию, куда бить.', m: '9 мин' },
+  { id: 'gear', t: 'Ракетка и экипировка', d: 'Четыре цифры на ракетке, струны, мячи, обувь.', m: '10 мин' },
+  { id: 'training', t: 'Тренировки', d: 'План на 12 недель и упражнения.', m: '9 мин' },
+  { id: 'glossary', t: 'Словарь', d: '68 терминов с произношением.', m: 'справочник' },
+  { id: 'quiz', t: 'Проверка', d: '18 вопросов по всем главам.', m: '5 мин' }
+];
+
+/* ---------- sessions ---------- */
+const sStart = x => parseD(x.date, x.time);
+const sEnd = x => new Date(sStart(x).getTime() + (x.dur || 60) * 6e4);
+const byStart = (a, b) => sStart(a) - sStart(b);
+const upcoming = () => DB.sessions.filter(x => x.status === 'planned' && sEnd(x) >= new Date()).sort(byStart);
+const pending = () => DB.sessions.filter(x => x.status === 'planned' && sEnd(x) < new Date()).sort(byStart);
+const doneList = () => DB.sessions.filter(x => x.status === 'done').sort((a, b) => sStart(b) - sStart(a));
+const findS = id => DB.sessions.find(x => x.id === id);
+const whenLine = x => cap(fmtWhen(x.date)) + ' в ' + x.time;
+const metaLine = x => [fmtDur(x.dur), x.place, x.with].filter(Boolean).join(', ');
+const known = key => Array.from(new Set(DB.sessions.map(x => x[key]).filter(Boolean))).slice(-8);
+
+/* ---------- match score ---------- */
+function setsWon(sc) { let a = 0, b = 0; ((sc && sc.sets) || []).forEach(([x, y]) => { if (x > y) a++; else if (y > x) b++; }); return [a, b]; }
+const scoreStr = sc => ((sc && sc.sets) || []).map(([x, y]) => x + ':' + y).join('  ');
+function matchWon(sc) { const [a, b] = setsWon(sc); return a === b ? null : a > b; }
+
+/* ---------- stats ---------- */
+function statWindow(days) {
+  const from = addDays(day0(new Date()), -days + 1);
+  const L = DB.sessions.filter(x => x.status === 'done' && sStart(x) >= from);
+  return { n: L.length, h: L.reduce((a, x) => a + (x.dur || 0), 0) / 60 };
+}
+function weekStreak() {
+  const set = new Set(DB.sessions.filter(x => x.status === 'done').map(x => iso(weekStart(sStart(x)))));
+  let w = weekStart(new Date()), n = 0;
+  if (!set.has(iso(w))) w = addDays(w, -7);
+  while (set.has(iso(w))) { n++; w = addDays(w, -7); }
+  return n;
+}
+function weekly(nWeeks) {
+  const cur = weekStart(new Date()), out = [];
+  for (let i = nWeeks - 1; i >= 0; i--) {
+    const a = addDays(cur, -7 * i), b = addDays(a, 7);
+    const L = DB.sessions.filter(x => x.status === 'done' && sStart(x) >= a && sStart(x) < b);
+    out.push({ from: a, to: addDays(b, -1), h: L.reduce((t, x) => t + (x.dur || 0), 0) / 60, n: L.length, cur: i === 0 });
+  }
+  return out;
+}
+function skillStats() {
+  const L = DB.sessions.filter(x => x.status === 'done' && x.ratings).sort(byStart);
+  const avg = a => a.reduce((t, n) => t + n, 0) / a.length;
+  return SKILLS.map(([k, t]) => {
+    const v = L.map(x => x.ratings[k]).filter(n => n > 0);
+    const last = v.slice(-3), prev = v.slice(-6, -3);
+    return { k, t, n: v.length, cur: last.length ? avg(last) : 0, delta: last.length && prev.length ? avg(last) - avg(prev) : null };
+  });
+}
+
+/* ---------- plan: shared with the textbook unless we are showing sample data ---------- */
+const planMap = () => (DB.demo ? DB.plan : (bookGet().plan || {}));
+function setPlan(id, on) {
+  const m = Object.assign({}, planMap());
+  if (on) m[id] = 1; else delete m[id];
+  if (DB.demo) { DB.plan = m; save(); } else bookSet('plan', m);
+}
+const planDone = () => { const m = planMap(); return ST.reduce((n, x, si) => n + x.g.filter((g, gi) => m['pl-' + si + '-' + gi]).length, 0); };
+function curStage() { const m = planMap(); const i = ST.findIndex((x, si) => x.g.some((g, gi) => !m['pl-' + si + '-' + gi])); return i < 0 ? ST.length - 1 : i; }
+
+/* ---------- calendar export ---------- */
+function icsFor(x) {
+  const f = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+  const esc = t => String(t || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const title = 'Теннис: ' + TYPES[x.type].l.toLowerCase() + (x.with ? ', ' + x.with : '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tennis s nulya//RU', 'BEGIN:VEVENT', 'UID:' + x.id + '@tennis-s-nulya', 'DTSTAMP:' + f(new Date()),
+    'DTSTART:' + f(sStart(x)), 'DTEND:' + f(sEnd(x)), 'SUMMARY:' + esc(title), x.place ? 'LOCATION:' + esc(x.place) : '', x.note ? 'DESCRIPTION:' + esc(x.note) : '',
+    'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+}
+
+/* ---------- sample data, always relative to today ---------- */
+function makeDemo() {
+  const d = blank();
+  d.demo = true; d.started = true; d.profile = { name: 'Саша', hand: 'R' };
+  const now = new Date(), t0 = day0(now), ws = weekStart(now);
+  const P1 = 'Городской корт, №2', P2 = 'Стенка у школы', COACH = 'Тренер Игорь';
+  const notes = [
+    'Учились держать ракетку и набивать. Континентальный хват пока непривычен.',
+    'Форхенд с накида: мяч летит, когда не тороплюсь и даю ему опуститься.',
+    'Бэкхенд двумя руками: левая ведёт. В сетку летит, когда поздно готовлюсь.',
+    '',
+    'Впервые сыграли розыгрыш из восьми ударов.',
+    'Подброс уходит за голову. Отпускать мяч выше, на уровне глаз.',
+    'Разножка стала получаться без напоминаний.',
+    'Играли кроссы. На сороковой минуте ноги перестали успевать.',
+    '',
+    'Подача: шесть из десяти в квадрат. Вторая пока слишком мягкая.',
+    'Форхенд пошёл, когда перестал бить рукой и начал поворачивать корпус.',
+    'Тай-брейк с тренером 5:7. Забываю, откуда подавать.'
+  ];
+  const S = [];
+  const add = (date, time, type, dur, place, withWho, extra) => {
+    const x = Object.assign({ id: 'd' + S.length + uid(), type, date: iso(date), time, dur, place, with: withWho, note: '', status: 'planned' }, extra || {});
+    S.push(x); return x;
+  };
+  const base = { fh: 2, bh: 1.4, sv: 1.2, ft: 2, vl: 1.6 };
+  const lvl = (k, i) => clamp(Math.round(base[k] + i * 0.22), 1, 5);
+  let i = 0;
+  for (let w = 5; w >= 0; w--) {
+    const m = addDays(ws, -7 * w);
+    for (const off of [1, 3]) {
+      const dt = addDays(m, off);
+      if (dt < t0) {
+        const focus = [['fh', 'bh', 'ft'], ['fh', 'sv', 'ft'], ['bh', 'sv', 'vl']][i % 3];
+        const ratings = {}; focus.forEach(k => { ratings[k] = lvl(k, i); });
+        add(dt, '18:00', 'lesson', 60, P1, COACH, { status: 'done', focus, ratings, feel: 2 + (i % 3), note: notes[i] || '' });
+        i++;
+      } else add(dt, '18:00', 'lesson', 60, P1, COACH);
+    }
+    const sat = addDays(m, 5), sun = addDays(m, 6);
+    if ([4, 3, 1].includes(w) && sat < t0) add(sat, '10:00', 'solo', 45, P2, '', { status: 'done', focus: ['fh', 'bh'], ratings: { fh: lvl('fh', i), bh: lvl('bh', i) }, feel: 2, note: w === 1 ? 'Двадцать форхендов подряд о стенку. Бэкхендов двенадцать.' : '' });
+    if (w === 2 && sun < t0) add(sun, '11:00', 'match', 75, P1, 'Оля', { status: 'done', focus: ['sc', 'sv'], ratings: { sc: 2, sv: 2 }, feel: 4, note: 'Первый сет на счёт. Много двойных.', score: { sets: [[3, 6]] } });
+    if (w === 1 && sun < t0) add(sun, '11:00', 'match', 90, P1, 'Оля', { status: 'done', focus: ['sc', 'tc'], ratings: { sc: 3, tc: 2 }, feel: 4, note: 'Играл кроссом и с запасом над сеткой. Сработало.', score: { sets: [[6, 4]] } });
+  }
+  const nw = addDays(ws, 7);
+  add(addDays(nw, 1), '18:00', 'lesson', 60, P1, COACH);
+  add(addDays(nw, 3), '18:00', 'lesson', 60, P1, COACH);
+  const sat0 = addDays(ws, 5);
+  add(dayDiff(sat0, t0) >= 1 ? sat0 : addDays(nw, 5), '11:00', 'match', 90, 'Городской корт, №1', 'Оля', { note: 'Играем сет, потом тай-брейк.' });
+  // one past session left unlogged, to show the "how did it go" prompt
+  if (!S.some(x => x.status === 'planned' && sEnd(x) < now)) {
+    for (let back = 1; back <= 3; back++) {
+      const y = addDays(t0, -back);
+      if (!S.some(x => x.date === iso(y))) { add(y, '10:00', 'solo', 45, P2, ''); break; }
+    }
+  }
+  d.sessions = S;
+  d.homework = [
+    { id: 'h1' + uid(), text: DRILLS[3][1], goal: DRILLS[3][2], from: 'coach', done: false },
+    { id: 'h2' + uid(), text: DRILLS[2][1], goal: DRILLS[2][2], from: 'coach', done: false },
+    { id: 'h3' + uid(), text: DRILLS[0][1], goal: DRILLS[0][2], from: 'coach', done: true },
+    { id: 'h4' + uid(), text: 'Перечитать главу «Счёт»: тай-брейк и смена подачи', goal: '', from: 'me', done: false },
+    { id: 'h5' + uid(), text: 'Купить новую обмотку на ручку', goal: '', from: 'me', done: true }
+  ];
+  d.plan = { 'pl-0-0': 1, 'pl-0-1': 1, 'pl-0-2': 1, 'pl-1-0': 1, 'pl-1-1': 1, 'pl-1-2': 1, 'pl-2-0': 1 };
+  return d;
+}
+
+/* ---- 20-ui.js ---- */
+/* ---------- icons ---------- */
+const ICONS = {
+  ball: '<circle cx="12" cy="12" r="8.5"/><path d="M5.3 6.8c3.3 2.5 3.3 7.9 0 10.4M18.7 6.8c-3.3 2.5-3.3 7.9 0 10.4"/>',
+  cal: '<path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5"/>',
+  log: '<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/>',
+  bars: '<path d="M3 20h18M6 20v-7M12 20V5M18 20v-10"/>',
+  book: '<path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"/>',
+  more: '<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  share: '<path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/>'
+};
+function icon(n) {
+  const e = s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'aria-hidden': 'true' });
+  e.innerHTML = ICONS[n];
+  return e;
+}
+
+/* ---------- shell ---------- */
+const TABS = [['today', 'Сегодня', 'ball'], ['plan', 'Расписание', 'cal'], ['log', 'Дневник', 'log'], ['prog', 'Прогресс', 'bars'], ['book', 'Учебник', 'book']];
+const SCREENS = {};
+const UI = { logFilter: 'all', pastOpen: false };
+let curTab = 'today', ballIdx = 0;
+
+function header(title, sub, surface) {
+  return h('header', { class: 'hd field s-' + surface },
+    h('div', { class: 'hd-top' },
+      h('h1', { class: 'hd-t' + (title.length > 8 ? ' long' : ''), text: title }),
+      h('button', { type: 'button', class: 'hd-more', 'aria-label': 'Ещё: профиль, тренеру, о прототипе', onclick: () => menuSheet() }, icon('more'))),
+    sub ? h('p', { class: 'hd-sub', text: sub }) : null);
+}
+function section(title, action, ...kids) {
+  return h('section', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: title }), action || null), kids);
+}
+const linkBtn = (text, fn) => h('button', { type: 'button', class: 'link', onclick: fn, text });
+function typeMark(type) { return h('i', { class: 'ty-m t-' + type, 'aria-hidden': 'true' }); }
+
+function tabBar() {
+  const nav = h('nav', { class: 'tabs', 'aria-label': 'Разделы' });
+  TABS.forEach(([k, t, ic]) => nav.append(h('button', { type: 'button', class: 'tab', 'aria-current': k === curTab ? 'page' : null, onclick: () => go(k) }, icon(ic), h('span', { text: t }))));
+  const ball = h('i', { class: 'tabs-ball', 'aria-hidden': 'true' });
+  const at = i => `calc(${(i + .5) * 20}% - 7px)`;
+  const to = TABS.findIndex(x => x[0] === curTab);
+  ball.style.left = at(ballIdx);
+  nav.append(ball);
+  if (to !== ballIdx) requestAnimationFrame(() => requestAnimationFrame(() => { ball.style.left = at(to); }));
+  ballIdx = to;
+  return nav;
+}
+function demoBar() {
+  return h('div', { class: 'demo-bar' }, h('span', { text: 'Это пример: выдуманный ученик на шестой неделе.' }),
+    h('button', { type: 'button', text: 'Начать своё', onclick: () => { DB = blank(); DB.started = true; save(); curTab = 'today'; render(); toast('Пример убран. Теперь здесь твои данные.'); } }));
+}
+function render(keepScroll) {
+  const app = $('#app'), y = window.scrollY;
+  app.textContent = '';
+  if (DB.demo) app.append(demoBar());
+  const scr = SCREENS[curTab]();
+  app.append(scr.hd, scr.main, tabBar());
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+function go(tab) {
+  if (tab === curTab) { window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); return; }
+  curTab = tab;
+  render(false);
+}
+const commit = () => { save(); render(true); };
+
+/* ---------- bottom sheets ---------- */
+const SHEETS = [];
+const closeAllSheets = () => SHEETS.slice().forEach(c => c(true));
+function openSheet({ title, body, foot, onClose }) {
+  const prev = document.activeElement;
+  const bg = h('div', { class: 'sheet-bg' });
+  const bodyEl = h('div', { class: 'sh-b' }, body);
+  const footEl = foot ? h('div', { class: 'sh-f' }, foot) : null;
+  const sh = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, tabindex: '-1' },
+    h('div', { class: 'sh-h' }, h('h2', { class: 'sh-t', text: title }), h('button', { type: 'button', class: 'sh-x', 'aria-label': 'Закрыть', onclick: () => close() }, icon('close'))),
+    bodyEl, footEl);
+  bg.append(sh);
+  let closed = false;
+  function close(silent) {
+    if (closed) return; closed = true;
+    SHEETS.splice(SHEETS.indexOf(close), 1);
+    document.removeEventListener('keydown', onKey);
+    bg.classList.remove('on');
+    setTimeout(() => {
+      bg.remove();
+      if (!$('.sheet-bg')) document.body.classList.remove('lock');
+      if (onClose && !silent) onClose();
+      if (prev && prev.isConnected && prev.focus) prev.focus();
+    }, reduced() ? 0 : 230);
+  }
+  const onKey = e => { if (e.key === 'Escape' && bg === $$('.sheet-bg').pop()) close(); };
+  bg.addEventListener('pointerdown', e => { if (e.target === bg) close(); });
+  document.addEventListener('keydown', onKey);
+  SHEETS.push(close);
+  document.body.append(bg);
+  document.body.classList.add('lock');
+  requestAnimationFrame(() => requestAnimationFrame(() => { bg.classList.add('on'); sh.focus({ preventScroll: true }); }));
+  return { close, el: sh, body: bodyEl, foot: footEl };
+}
+
+/* ---------- form controls ---------- */
+const field = (label, control) => h('label', { class: 'f' }, h('span', { class: 'f-l', text: label }), control);
+const group = (label, control, note) => h('div', { class: 'f', role: 'group', 'aria-label': label }, h('span', { class: 'f-l', text: label }), control, note ? h('p', { class: 'note', text: note }) : null);
+function inp(attrs, value) { const e = h('input', Object.assign({ class: 'inp', type: 'text', autocomplete: 'off' }, attrs)); if (value != null) e.value = value; return e; }
+function area(attrs, value) { const e = h('textarea', Object.assign({ class: 'inp', rows: 3 }, attrs)); if (value != null) e.value = value; return e; }
+function withList(input, values) {
+  if (!values.length) return input;
+  const id = 'dl' + uid();
+  input.setAttribute('list', id);
+  return h('span', null, input, h('datalist', { id }, values.map(v => h('option', { value: v }))));
+}
+function segCtl(opts, val, onChange) {
+  const el = h('div', { class: 'seg' }, opts.map(([k, t]) => h('button', { type: 'button', 'data-k': k, 'aria-pressed': String(String(k) === String(val)), text: t })));
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    val = b.dataset.k;
+    $$('button', el).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (onChange) onChange(val);
+  });
+  el.get = () => val;
+  return el;
+}
+function chipsCtl(opts, vals, onChange, scroll) {
+  const set = new Set(vals);
+  const el = h('div', { class: 'chips' + (scroll ? ' scroll' : '') }, opts.map(([k, t]) => h('button', { type: 'button', class: 'chip', 'data-k': k, 'aria-pressed': String(set.has(k)), text: t })));
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const k = b.dataset.k;
+    if (set.has(k)) set.delete(k); else set.add(k);
+    b.setAttribute('aria-pressed', String(set.has(k)));
+    if (onChange) onChange(Array.from(set));
+  });
+  el.get = () => opts.map(o => o[0]).filter(k => set.has(k));
+  return el;
+}
+function pickCtl(opts, val, onChange, scroll) {
+  const el = h('div', { class: 'chips' + (scroll ? ' scroll' : '') }, opts.map(([k, t]) => h('button', { type: 'button', class: 'chip', 'data-k': k, 'aria-pressed': String(k === val), text: t })));
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    val = b.dataset.k;
+    $$('.chip', el).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (onChange) onChange(val);
+  });
+  el.get = () => val;
+  return el;
+}
+function stepCtl(val, min, max, step, fmt, onChange, label) {
+  const out = h('output', { text: fmt(val) });
+  const set = v => { val = clamp(v, min, max); out.textContent = fmt(val); if (onChange) onChange(val); };
+  const el = h('div', { class: 'step' },
+    h('button', { type: 'button', 'aria-label': (label || 'Значение') + ': меньше', onclick: () => set(val - step), text: '−' }), out,
+    h('button', { type: 'button', 'aria-label': (label || 'Значение') + ': больше', onclick: () => set(val + step), text: '+' }));
+  el.get = () => val;
+  return el;
+}
+function rateCtl(val, onChange, label) {
+  const el = h('div', { class: 'rate', role: 'group', 'aria-label': label || 'Оценка' }, [1, 2, 3, 4, 5].map(n => h('button', { type: 'button', 'data-n': n, 'aria-pressed': String(n === val), text: String(n) })));
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const n = +b.dataset.n;
+    val = val === n ? 0 : n;
+    $$('button', el).forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.n === val)));
+    if (onChange) onChange(val);
+  });
+  el.get = () => val;
+  return el;
+}
+/* two taps instead of a system confirm dialog */
+function confirmBtn(label, confirmLabel, cls, fn) {
+  let armed = false, t = 0;
+  const b = h('button', { type: 'button', class: cls, text: label });
+  b.addEventListener('click', () => {
+    if (!armed) { armed = true; b.textContent = confirmLabel; t = setTimeout(() => { armed = false; b.textContent = label; }, 3500); return; }
+    clearTimeout(t); fn();
+  });
+  return b;
+}
+/* a link the person can share, copy, or select by hand */
+function linkBox(url, title, text) {
+  const field0 = inp({ readonly: true, 'aria-label': 'Ссылка', onfocus: e => e.target.select() }, url);
+  const copy = h('button', { type: 'button', class: 'btn', text: 'Скопировать ссылку', onclick: async () => { const ok = await copyText(url); toast(ok ? 'Ссылка скопирована' : 'Не получилось: выдели ссылку вручную'); } });
+  const share = navigator.share ? h('button', { type: 'button', class: 'btn btn--ball', onclick: async () => { try { await navigator.share({ title, text, url }); } catch (e) { /* closed by the person */ } } }, icon('share'), 'Отправить') : null;
+  return h('div', { class: 'linkbox' }, field0, share, copy);
+}
+
+/* ---- 30-today.js ---- */
+/* ---------- Сегодня ---------- */
+SCREENS.today = () => {
+  const now = new Date();
+  const hd = header('Сегодня', WDL[now.getDay()] + ', ' + now.getDate() + ' ' + MON[now.getMonth()], 'hard');
+  const nx = upcoming()[0];
+  hd.append(nx ? nextCard(nx) : h('div', { class: 'nx nx--empty' },
+    h('p', { text: 'Ближайших тренировок нет.' }),
+    h('button', { type: 'button', class: 'btn btn--ball', text: 'Запланировать', onclick: () => sessionSheet() })));
+  hd.append(weekStrip());
+  const main = h('main', { class: 'scr' });
+  const pend = pending();
+  if (pend.length) main.append(section('Не записано', null, pend.slice(-2).reverse().map(askRow)));
+  main.append(homeworkSection(), planTeaser(), bookTeaser());
+  return { hd, main };
+};
+
+function nextCard(x) {
+  const d = sStart(x), n = dayDiff(d, new Date());
+  const when = (n === 0 ? 'сегодня' : n === 1 ? 'завтра' : WD[d.getDay()] + ', ' + fmtDay(x.date)) + ' в ' + x.time;
+  return h('div', { class: 'nx' },
+    h('div', { class: 'nx-ty' }, typeMark(x.type), TYPES[x.type].l),
+    h('p', { class: 'nx-when', text: when }),
+    h('p', { class: 'nx-meta', text: metaLine(x) }),
+    x.note ? h('p', { class: 'note', text: x.note }) : null,
+    h('div', { class: 'nx-act' },
+      x.type === 'lesson'
+        ? h('button', { type: 'button', class: 'btn btn--ball', text: 'В календарь', onclick: () => toCalendar(x) })
+        : h('button', { type: 'button', class: 'btn btn--ball', text: 'Пригласить', onclick: () => inviteSheet(x) }),
+      h('button', { type: 'button', class: 'btn', text: 'Изменить', onclick: () => sessionSheet(x) })));
+}
+
+function weekStrip() {
+  const ws = weekStart(new Date()), t = iso(new Date()), now = new Date();
+  let done = 0, ahead = 0;
+  const cells = [];
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(ws, i), ds = iso(d);
+    const L = DB.sessions.filter(x => x.date === ds && x.status !== 'skipped');
+    let cls = '';
+    if (L.some(x => x.status === 'done')) { cls = 'dn'; done++; }
+    else if (L.some(x => x.status === 'planned' && sEnd(x) >= now)) { cls = 'pl'; ahead++; }
+    else if (L.length) cls = 'ms';
+    cells.push(h('div', { class: 'wk-d' + (ds === t ? ' td' : '') }, h('i', { class: cls }), h('span', { text: WD[d.getDay()] })));
+  }
+  return h('div', { class: 'wk', role: 'img', 'aria-label': `Эта неделя: проведено ${done}, впереди ${ahead}` }, cells);
+}
+
+function askRow(x) {
+  return h('div', { class: 'ask' },
+    h('p', { text: `${cap(fmtWhen(x.date))}, ${TYPES[x.type].l.toLowerCase()}, ${fmtDur(x.dur)}. Как прошло?` }),
+    h('div', { class: 'ask-act' },
+      h('button', { type: 'button', class: 'btn btn--solid btn--sm', text: 'Записать', onclick: () => logSheet(x) }),
+      h('button', { type: 'button', class: 'btn btn--sm', text: 'Не состоялась', onclick: () => { x.status = 'skipped'; commit(); toast('Отмечено: не состоялась'); } })));
+}
+
+/* ---------- homework ---------- */
+function hwRow(x) {
+  const id = 'hw-' + x.id, box = h('input', { type: 'checkbox', id });
+  box.checked = !!x.done;
+  box.addEventListener('change', () => { x.done = box.checked; save(); setTimeout(() => render(true), reduced() ? 0 : 280); });
+  const sub = [x.goal ? 'цель: ' + x.goal : '', x.from === 'coach' ? 'от тренера' : ''].filter(Boolean).join(', ');
+  return h('label', { class: 'chk', for: id }, box, h('span', { class: 'chk-box', 'aria-hidden': 'true' }),
+    h('span', { class: 'chk-t' }, x.text, sub ? h('small', { text: sub }) : null),
+    h('button', { type: 'button', class: 'chk-x', 'aria-label': 'Убрать задание', onclick: e => { e.preventDefault(); e.stopPropagation(); DB.homework = DB.homework.filter(y => y !== x); commit(); } }, icon('close')));
+}
+function homeworkSection() {
+  const open = DB.homework.filter(x => !x.done), done = DB.homework.filter(x => x.done).slice(-2);
+  const rows = open.concat(done).map(hwRow);
+  return section('Домашка', linkBtn('Добавить', () => hwSheet()),
+    rows.length ? h('div', { class: 'rows' }, rows)
+      : h('div', { class: 'empty' }, h('p', { text: 'Заданий нет. Попроси тренера прислать задание ссылкой или добавь своё.' })));
+}
+/* a small builder of tasks, reused by the log sheet and the coach sheet */
+function taskBuilder(tasks, placeholder) {
+  const list = h('ul', { class: 'lst' });
+  const text = inp({ placeholder: placeholder || 'Своё задание', maxlength: 140, 'aria-label': 'Текст задания' });
+  const sel = h('select', { class: 'inp', 'aria-label': 'Упражнение из учебника' }, h('option', { value: '', text: 'Упражнение из учебника…' }),
+    DRILL_CAT.map(([k, n]) => h('optgroup', { label: n }, DRILLS.map((d, i) => (d[0] === k ? h('option', { value: String(i), text: d[1] }) : null)))));
+  const draw = () => {
+    list.textContent = '';
+    tasks.forEach((t, i) => list.append(h('li', null, h('span', null, t[0], t[1] ? h('small', { text: 'цель: ' + t[1] }) : null),
+      h('button', { type: 'button', class: 'chk-x', 'aria-label': 'Убрать', onclick: () => { tasks.splice(i, 1); draw(); } }, icon('close')))));
+  };
+  const addText = () => { const v = text.value.trim(); if (!v) return; tasks.push([v, '']); text.value = ''; draw(); text.focus(); };
+  text.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addText(); } });
+  sel.addEventListener('change', () => { if (sel.value === '') return; const d = DRILLS[+sel.value]; tasks.push([d[1], d[2]]); sel.value = ''; draw(); });
+  draw();
+  return h('div', null, list, h('div', { class: 'addline', style: 'margin-bottom:8px' }, text, h('button', { type: 'button', class: 'btn btn--sm', style: 'min-height:48px', text: 'Добавить', onclick: addText })), sel);
+}
+function hwSheet() {
+  const tasks = [];
+  const sh = openSheet({
+    title: 'Задание себе',
+    body: [h('p', { class: 'note', style: 'margin:0 0 12px', text: 'Запиши своё или возьми упражнение из восьмой главы учебника.' }), taskBuilder(tasks, 'Например: 20 форхендов о стенку')],
+    foot: h('button', { type: 'button', class: 'btn btn--ball', text: 'Добавить в домашку', onclick: () => {
+      const pendingText = $('.addline .inp', sh.el).value.trim();
+      if (pendingText) tasks.push([pendingText, '']);
+      if (!tasks.length) { toast('Сначала добавь хотя бы одно задание'); return; }
+      tasks.forEach(t => DB.homework.push({ id: uid(), text: t[0], goal: t[1], from: 'me', done: false }));
+      sh.close(true); commit(); toast('Добавлено в домашку');
+    } })
+  });
+}
+
+/* ---------- teasers ---------- */
+function planBar() {
+  const m = planMap(), bar = h('div', { class: 'pbar', 'aria-hidden': 'true' });
+  ST.forEach((x, si) => x.g.forEach((g, gi) => bar.append(h('i', { class: (m['pl-' + si + '-' + gi] ? 'on' : '') + (gi === 0 && si > 0 ? ' gap' : '') }))));
+  return bar;
+}
+function planTeaser() {
+  const si = curStage(), stg = ST[si], m = planMap();
+  const n = stg.g.filter((g, gi) => m['pl-' + si + '-' + gi]).length;
+  return section('План на 12 недель', linkBtn('Весь план', () => go('prog')),
+    h('div', { class: 'rows' }, h('button', { type: 'button', class: 'row', onclick: () => go('prog') },
+      h('span', { class: 'row-d' }, h('b', { text: stg.w }), h('span', { text: 'недели' })),
+      h('span', { class: 'row-b' }, h('span', { class: 'row-t', text: stg.t }), h('span', { class: 'row-m', text: `На этом этапе сделано ${n} из ${stg.g.length}, всего ${planDone()} из ${PLAN_TOTAL}` })),
+      h('span', { class: 'row-r' }, icon('chev')))),
+    planBar());
+}
+function bookTeaser() {
+  const read = bookGet().read || {}, nx = CH.find(c => !read[c.id]);
+  return section('Учебник', linkBtn('Все главы', () => go('book')),
+    nx ? h('div', { class: 'rows' }, h('button', { type: 'button', class: 'row', onclick: () => openBook(nx.id) },
+      h('span', { class: 'row-d' }, h('b', { text: String(CH.indexOf(nx) + 1) }), h('span', { text: 'глава' })),
+      h('span', { class: 'row-b' }, h('span', { class: 'row-t', text: nx.t }), h('span', { class: 'row-m', text: nx.d + ' ' + cap(nx.m) + '.' })),
+      h('span', { class: 'row-r' }, icon('chev'))))
+      : h('div', { class: 'empty' }, h('p', { text: 'Все главы пройдены. Проверку можно пройти ещё раз в разделе «Учебник».' })));
+}
+
+/* ---- 40-schedule.js ---- */
+/* ---------- Расписание ---------- */
+SCREENS.plan = () => {
+  const up = upcoming(), pend = pending(), now = new Date();
+  const hd = header('Расписание', up.length ? `${up.length} ${plural(up.length, 'тренировка', 'тренировки', 'тренировок')} впереди` : 'Впереди пусто', 'grass');
+  hd.append(h('div', { class: 'hd-act' }, h('button', { type: 'button', class: 'btn btn--ball', onclick: () => sessionSheet() }, icon('plus'), 'Тренировка')));
+  const main = h('main', { class: 'scr' });
+  if (pend.length) main.append(section('Не записано', null, h('div', { class: 'rows' }, pend.slice().reverse().map(x => sRow(x, 'записать')))));
+  const sec = section('Впереди', null);
+  if (!up.length) sec.append(h('div', { class: 'empty' }, h('p', { text: 'Добавь ближайшее занятие: день, время, место и с кем. Его можно отправить партнёру ссылкой.' })));
+  else {
+    const ws = weekStart(now), groups = [['На этой неделе', []], ['На следующей неделе', []], ['Позже', []]];
+    up.forEach(x => { const k = Math.round(dayDiff(weekStart(sStart(x)), ws) / 7); groups[k <= 0 ? 0 : k === 1 ? 1 : 2][1].push(x); });
+    groups.forEach(([t, L]) => { if (L.length) sec.append(h('p', { class: 'grp', text: t }), h('div', { class: 'rows' }, L.map(x => sRow(x)))); });
+  }
+  main.append(sec);
+  const past = DB.sessions.filter(x => x.status !== 'planned').sort((a, b) => sStart(b) - sStart(a)).slice(0, 5);
+  if (past.length) main.append(section('Прошедшие', linkBtn('Весь дневник', () => go('log')), h('div', { class: 'rows' }, past.map(x => sRow(x)))));
+  return { hd, main };
+};
+
+function sRow(x, hint) {
+  const d = sStart(x), now = new Date();
+  const right = x.status === 'done' ? 'записана' : x.status === 'skipped' ? 'не было' : hint || '';
+  const sc = x.type === 'match' && x.status === 'done' && x.score && x.score.sets.length ? ', счёт ' + scoreStr(x.score) : '';
+  return h('button', { type: 'button', class: 'row', onclick: () => (x.status === 'done' ? logSheet(x) : sessionSheet(x)) },
+    h('span', { class: 'row-d' }, h('b', { text: String(d.getDate()) }), h('span', { text: WD[d.getDay()] + (d.getMonth() !== now.getMonth() ? ' ' + MONS[d.getMonth()] : '') })),
+    h('span', { class: 'row-b' }, h('span', { class: 'row-t' }, typeMark(x.type), TYPES[x.type].l), h('span', { class: 'row-m', text: x.time + ', ' + metaLine(x) + sc })),
+    h('span', { class: 'row-r' }, right ? h('span', { text: right }) : null, icon('chev')));
+}
+
+function toCalendar(x) {
+  download('tennis-' + x.date + '.ics', 'text/calendar;charset=utf-8', icsFor(x));
+  toast('Файл календаря сохранён. Открой его, чтобы добавить событие.');
+}
+
+function sessionSheet(x, preset) {
+  const isNew = !x, now = new Date();
+  const v = x ? Object.assign({}, x) : Object.assign({ id: uid(), type: 'lesson', date: iso(now), time: '18:00', dur: 60, place: known('place').pop() || '', with: '', note: '', status: 'planned' }, preset || {});
+  const type = pickCtl(Object.entries(TYPES).map(([k, t]) => [k, t.t]), v.type);
+  const date = inp({ type: 'date' }, v.date), time = inp({ type: 'time', step: 300 }, v.time);
+  const dur = stepCtl(v.dur, 15, 240, 15, fmtDur, null, 'Длительность');
+  const place = inp({ placeholder: 'Клуб, корт или адрес', maxlength: 80 }, v.place);
+  const who = inp({ placeholder: 'Тренер или партнёр', maxlength: 60 }, v.with);
+  const note = area({ placeholder: 'О чём договорились, что взять с собой', rows: 2, maxlength: 280 }, v.note);
+  const rep = isNew ? segCtl([['0', 'Один раз'], ['3', 'Ещё 3 недели'], ['7', 'Ещё 7 недель']], '0') : null;
+  const collect = () => {
+    v.type = type.get(); v.date = date.value || v.date; v.time = time.value || v.time; v.dur = dur.get();
+    v.place = place.value.trim(); v.with = who.value.trim(); v.note = note.value.trim();
+  };
+  const body = [];
+  if (!isNew && x.status === 'planned') {
+    body.push(h('div', { class: 'chips', style: 'margin-bottom:16px' },
+      h('button', { type: 'button', class: 'btn btn--solid btn--sm', text: 'Записать, как прошла', onclick: () => { collect(); Object.assign(x, v); save(); sh.close(true); logSheet(x); } }),
+      h('button', { type: 'button', class: 'btn btn--sm', text: 'Пригласить', onclick: () => { collect(); Object.assign(x, v); save(); sh.close(true); render(true); inviteSheet(x); } }),
+      h('button', { type: 'button', class: 'btn btn--sm', text: 'В календарь', onclick: () => { collect(); toCalendar(v); } })));
+  }
+  body.push(group('Что это', type),
+    h('div', { class: 'f-row' }, field('День', date), field('Начало', time)),
+    group('Сколько длится', dur),
+    field('Где', withList(place, known('place'))),
+    field('С кем', withList(who, known('with'))),
+    field('Заметка', note));
+  if (rep) body.push(group('Повторять каждую неделю', rep));
+  if (!isNew) {
+    body.push(h('div', { class: 'chips', style: 'margin-top:6px' },
+      x.status === 'planned' ? h('button', { type: 'button', class: 'btn btn--sm', text: 'Не состоялась', onclick: () => { x.status = 'skipped'; sh.close(true); commit(); toast('Отмечено: не состоялась'); } }) : null,
+      confirmBtn('Удалить', 'Точно удалить?', 'btn btn--sm danger', () => { DB.sessions = DB.sessions.filter(y => y !== x); sh.close(true); commit(); toast('Удалено'); })));
+  }
+  const sh = openSheet({
+    title: isNew ? 'Новая тренировка' : 'Тренировка',
+    body,
+    foot: h('button', { type: 'button', class: 'btn btn--ball', text: isNew ? 'Добавить в расписание' : 'Сохранить', onclick: () => {
+      collect();
+      if (isNew) {
+        DB.sessions.push(v);
+        for (let i = 1, n = +rep.get(); i <= n; i++) DB.sessions.push(Object.assign({}, v, { id: uid() + i, date: iso(addDays(parseD(v.date), 7 * i)) }));
+      } else Object.assign(x, v);
+      sh.close(true); commit();
+      toast(isNew ? 'Добавлено в расписание' : 'Сохранено');
+    } })
+  });
+  return sh;
+}
+
+/* ---------- invitation by link ---------- */
+function inviteSheet(x) {
+  const me = DB.profile.name.trim();
+  const url = linkFor({ k: 'i', n: me, ty: x.type, d: x.date, t: x.time, u: x.dur, p: x.place, m: x.note });
+  const text = `${me ? me + ' зовёт' : 'Зову'} на теннис: ${fmtWhen(x.date)} в ${x.time}, ${fmtDur(x.dur)}${x.place ? ', ' + x.place : ''}.`;
+  openSheet({
+    title: 'Приглашение',
+    body: [h('p', { class: 'lead', text }),
+      h('p', { class: 'note', style: 'margin:0 0 14px', text: 'По ссылке откроется карточка с днём, временем и местом. Её можно добавить в своё расписание и в календарь телефона, ничего устанавливать не нужно.' }),
+      me ? null : h('p', { class: 'note', style: 'margin:0 0 14px', text: 'Чтобы в приглашении стояло твоё имя, впиши его в меню «Ещё».' }),
+      linkBox(url, 'Теннис', text)]
+  });
+}
+const validDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
+const validTime = v => /^\d{2}:\d{2}$/.test(String(v || ''));
+function inviteView(p) {
+  if (!validDate(p.d) || !validTime(p.t)) { toast('Ссылка повреждена: в ней нет дня или времени'); return; }
+  const x = { id: uid(), type: TYPES[p.ty] ? p.ty : 'match', date: p.d, time: p.t, dur: clamp(+p.u || 60, 15, 240), place: String(p.p || '').slice(0, 80), with: String(p.n || '').slice(0, 60), note: String(p.m || '').slice(0, 280), status: 'planned' };
+  const d = sStart(x);
+  const sh = openSheet({
+    title: 'Приглашение',
+    body: [h('p', { class: 'lead', text: (x.with ? x.with + ' зовёт' : 'Тебя зовут') + ' на теннис' }),
+      h('p', { class: 'big', text: (relDay(x.date) || WD[d.getDay()] + ', ' + fmtDay(x.date)) + ' в ' + x.time }),
+      h('dl', { class: 'dl' },
+        h('div', null, h('dt', { text: 'Что' }), h('dd', { text: TYPES[x.type].l })),
+        h('div', null, h('dt', { text: 'Сколько' }), h('dd', { text: fmtDur(x.dur) })),
+        x.place ? h('div', null, h('dt', { text: 'Где' }), h('dd', { text: x.place })) : null,
+        x.note ? h('div', null, h('dt', { text: 'Заметка' }), h('dd', { text: x.note })) : null)],
+    foot: [h('button', { type: 'button', class: 'btn btn--ball', text: 'В моё расписание', onclick: () => { DB.started = true; DB.sessions.push(x); sh.close(true); curTab = 'plan'; save(); render(); toast('Добавлено в расписание'); } }),
+      h('button', { type: 'button', class: 'btn', text: 'В календарь', onclick: () => toCalendar(x) })],
+    onClose: afterLink
+  });
+}
+
+/* ---- 50-diary.js ---- */
+/* ---------- Дневник ---------- */
+SCREENS.log = () => {
+  const all = doneList(), hrs = all.reduce((t, x) => t + (x.dur || 0), 0) / 60;
+  const hd = header('Дневник', all.length ? `${all.length} ${plural(all.length, 'запись', 'записи', 'записей')}, ${ruH(hrs)} ч на корте` : 'Записей пока нет', 'clay');
+  hd.append(h('div', { class: 'hd-act' },
+    h('button', { type: 'button', class: 'btn btn--ball', onclick: () => logSheet() }, icon('plus'), 'Запись'),
+    h('button', { type: 'button', class: 'btn', text: 'Счёт матча', onclick: () => scoreSheet() })));
+  const main = h('main', { class: 'scr' });
+  if (!all.length) {
+    main.append(h('div', { class: 'sec empty' }, h('p', { text: 'После тренировки запиши три вещи: что отрабатывали, как получалось и что задал тренер. Через месяц будет видно, что изменилось.' })));
+    return { hd, main };
+  }
+  const filt = pickCtl([['all', 'Все']].concat(Object.entries(TYPES).map(([k, t]) => [k, t.t])), UI.logFilter, k => { UI.logFilter = k; render(true); }, true);
+  const L = all.filter(x => UI.logFilter === 'all' || x.type === UI.logFilter);
+  main.append(h('div', { class: 'sec' }, filt));
+  main.append(L.length ? h('div', { class: 'rows', style: 'margin-top:12px' }, L.map(logRow)) : h('div', { class: 'empty', style: 'margin-top:12px' }, h('p', { text: 'Таких записей пока нет.' })));
+  return { hd, main };
+};
+
+function logRow(x) {
+  const d = sStart(x), now = new Date();
+  const focus = (x.focus || []).map(k => SKILL[k]).filter(Boolean).join(', ').toLowerCase();
+  const won = x.type === 'match' && x.score ? matchWon(x.score) : null;
+  return h('button', { type: 'button', class: 'row', onclick: () => logSheet(x) },
+    h('span', { class: 'row-d' }, h('b', { text: String(d.getDate()) }), h('span', { text: WD[d.getDay()] + (d.getMonth() !== now.getMonth() || d.getFullYear() !== now.getFullYear() ? ' ' + MONS[d.getMonth()] : '') })),
+    h('span', { class: 'row-b' },
+      h('span', { class: 'row-t' }, typeMark(x.type), TYPES[x.type].l,
+        x.type === 'match' && x.score && x.score.sets.length ? h('span', { class: 'tag' + (won ? ' tag--win' : ''), text: scoreStr(x.score) }) : null),
+      h('span', { class: 'row-m', text: [fmtDur(x.dur), focus, x.type !== 'lesson' ? x.with : ''].filter(Boolean).join(', ') }),
+      x.note ? h('span', { class: 'row-m clamp', text: x.note }) : null),
+    h('span', { class: 'row-r' }, icon('chev')));
+}
+
+/* editor of set scores: [[mine, theirs], ...] */
+function setsEditor(sets) {
+  const box = h('div');
+  const draw = () => {
+    box.textContent = '';
+    if (sets.length) box.append(h('div', { class: 'set-h', 'aria-hidden': 'true' }, h('span'), h('span', { text: 'Я' }), h('span', { text: 'Соперник' }), h('span')));
+    const list = h('div', { class: 'sets' });
+    sets.forEach((st, i) => list.append(h('div', { class: 'set' }, h('span', { text: (i + 1) + ' сет' }),
+      stepCtl(st[0], 0, 30, 1, String, v => { st[0] = v; }, 'Мои геймы'),
+      stepCtl(st[1], 0, 30, 1, String, v => { st[1] = v; }, 'Геймы соперника'),
+      h('button', { type: 'button', class: 'set-x', 'aria-label': 'Убрать сет', onclick: () => { sets.splice(i, 1); draw(); } }, icon('close')))));
+    box.append(list);
+    if (sets.length < 5) box.append(h('button', { type: 'button', class: 'btn btn--sm', text: sets.length ? 'Ещё сет' : 'Вписать счёт', onclick: () => { sets.push([0, 0]); draw(); } }));
+  };
+  draw();
+  box.redraw = draw;
+  return box;
+}
+
+function logSheet(x, preset) {
+  const isNew = !x, now = new Date();
+  const start = new Date(now.getTime() - 60 * 6e4); start.setMinutes(Math.floor(start.getMinutes() / 15) * 15, 0, 0);
+  const v = x ? JSON.parse(JSON.stringify(x)) : Object.assign({ id: uid(), type: 'lesson', date: iso(start), time: hm(start), dur: 60, place: known('place').pop() || '', with: '', note: '', status: 'planned' }, preset || {});
+  v.focus = v.focus || []; v.ratings = v.ratings || {}; v.feel = v.feel || 0;
+  v.score = v.score || { sets: [] };
+  const tasks = [];
+  const dyn = h('div');
+  const dur = stepCtl(v.dur, 15, 240, 15, fmtDur, n => { v.dur = n; }, 'Длительность');
+  const note = area({ placeholder: 'Что получилось, что нет, что запомнить к следующему разу', rows: 3, maxlength: 600 }, v.note);
+  const who = inp({ placeholder: v.type === 'lesson' ? 'Тренер' : 'Партнёр или соперник', maxlength: 60 }, v.with);
+  const date = inp({ type: 'date' }, v.date), time = inp({ type: 'time', step: 300 }, v.time);
+  const ratingsBox = h('div');
+  const drawRatings = () => {
+    ratingsBox.textContent = '';
+    if (!v.focus.length) return;
+    ratingsBox.append(h('div', { class: 'f', role: 'group', 'aria-label': 'Как получалось' }, h('span', { class: 'f-l', text: 'Как получалось' }),
+      v.focus.map(k => h('div', { class: 'rt' }, h('span', { text: SKILL[k] }), rateCtl(v.ratings[k] || 0, n => { if (n) v.ratings[k] = n; else delete v.ratings[k]; }, SKILL[k]))),
+      h('div', { class: 'rate-cap' }, h('span', { text: '1: пока не выходит' }), h('span', { text: '5: уверенно' }))));
+  };
+  const setsBox = setsEditor(v.score.sets);
+  const draw = () => {
+    dyn.textContent = '';
+    if (v.type !== 'fit') {
+      dyn.append(group('Что отрабатывали', chipsCtl(SKILLS, v.focus, arr => { v.focus = arr; Object.keys(v.ratings).forEach(k => { if (!arr.includes(k)) delete v.ratings[k]; }); drawRatings(); })), ratingsBox);
+      drawRatings();
+    }
+    if (v.type === 'match') {
+      dyn.append(h('div', { class: 'f', role: 'group', 'aria-label': 'Счёт' }, h('span', { class: 'f-l', text: 'Счёт по сетам' }), setsBox,
+        h('p', { class: 'note' }, 'Удобнее считать прямо на корте: ', linkBtn('вести счёт по очкам', () => scoreSheet(sc => { v.score.sets.length = 0; sc.sets.forEach(st => v.score.sets.push(st)); setsBox.redraw(); })), '.')));
+    }
+  };
+  const body = [];
+  if (isNew) {
+    body.push(group('Что это было', pickCtl(Object.entries(TYPES).map(([k, t]) => [k, t.t]), v.type, k => { v.type = k; who.placeholder = k === 'lesson' ? 'Тренер' : 'Партнёр или соперник'; draw(); })),
+      h('div', { class: 'f-row' }, field('День', date), field('Начало', time)));
+  } else {
+    body.push(h('p', { class: 'lead', style: 'margin-bottom:6px' }, typeMark(v.type), ' ', TYPES[v.type].l + ', ' + fmtWhen(v.date) + ' в ' + v.time),
+      h('p', { class: 'note', style: 'margin:0 0 14px' }, [v.place, v.with].filter(Boolean).join(', '), v.place || v.with ? '. ' : '', linkBtn('Изменить день и место', () => { sh.close(true); sessionSheet(x); })));
+  }
+  body.push(group('Сколько длилась', dur), dyn,
+    h('div', { class: 'f', role: 'group', 'aria-label': 'Нагрузка' }, h('span', { class: 'f-l', text: 'Нагрузка' }), rateCtl(v.feel, n => { v.feel = n; }, 'Нагрузка'),
+      h('div', { class: 'rate-cap' }, h('span', { text: '1: лёгкая' }), h('span', { text: '5: на пределе' }))));
+  if (isNew) body.push(field('С кем', who));
+  body.push(field('Заметка', note),
+    h('div', { class: 'f', role: 'group', 'aria-label': 'Домашка' }, h('span', { class: 'f-l', text: 'Домашка до следующего раза' }), taskBuilder(tasks, 'Что задал тренер или что решил сам')));
+  if (!isNew && x.status === 'done') {
+    body.push(h('div', { class: 'chips' }, confirmBtn('Удалить запись', 'Точно удалить?', 'btn btn--sm danger', () => { DB.sessions = DB.sessions.filter(y => y !== x); sh.close(true); commit(); toast('Запись удалена'); })));
+  }
+  draw();
+  const sh = openSheet({
+    title: isNew ? 'Новая запись' : (x.status === 'done' ? 'Запись' : 'Как прошло'),
+    body,
+    foot: h('button', { type: 'button', class: 'btn btn--ball', text: 'Сохранить запись', onclick: () => {
+      v.dur = dur.get(); v.note = note.value.trim();
+      if (isNew) { v.date = date.value || v.date; v.time = time.value || v.time; v.with = who.value.trim(); }
+      const pendingText = $('.addline .inp', sh.el).value.trim();
+      if (pendingText) tasks.push([pendingText, '']);
+      v.status = 'done';
+      v.score.sets = v.score.sets.filter(st => st[0] + st[1] > 0);
+      if (v.type !== 'match') delete v.score;
+      if (v.type === 'fit') { v.focus = []; v.ratings = {}; }
+      if (isNew) DB.sessions.push(v); else { Object.keys(x).forEach(k => delete x[k]); Object.assign(x, v); }
+      tasks.forEach(t => DB.homework.push({ id: uid(), text: t[0], goal: t[1], from: v.type === 'lesson' ? 'coach' : 'me', done: false }));
+      sh.close(true);
+      if (curTab === 'plan') curTab = 'log';
+      commit();
+      toast(tasks.length ? `Записано. В домашку добавлено: ${tasks.length}` : 'Записано');
+    } })
+  });
+  return sh;
+}
+
+/* ---- 55-engine.js ---- */
+/* copied from the textbook (src/js/20-score.js): dot-matrix digits and the pure scoring engine */
+/* ---------- dot-matrix digits (5×7), like a stadium scoreboard ---------- */
+const DM_GLYPH = {
+  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+  '3': ['11111', '00010', '00100', '00010', '00001', '10001', '01110'],
+  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+  'D': ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
+  '/': ['00001', '00001', '00010', '00100', '01000', '10000', '10000'],
+  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000']
+};
+function dotMatrix(cols, label) {
+  const w = cols * 6 - 1;
+  const sv = s('svg', { viewBox: `0 0 ${w} 7`, class: 'dm', role: 'img', 'aria-label': label || '' });
+  const dots = [];
+  for (let c = 0; c < w; c++) {
+    if (c % 6 === 5) continue;
+    for (let r = 0; r < 7; r++) {
+      const d = s('circle', { cx: c + .5, cy: r + .5, r: .4, style: `transition-delay:${c * 12}ms` });
+      dots.push({ d, ch: Math.floor(c / 6), col: c % 6, r });
+      sv.append(d);
+    }
+  }
+  sv.set = (str, lbl) => {
+    str = String(str);
+    const padded = str.length >= cols ? str.slice(-cols) : ' '.repeat(cols - str.length) + str;
+    for (const o of dots) {
+      const g = DM_GLYPH[padded[o.ch]] || DM_GLYPH[' '];
+      o.d.classList.toggle('on', g[o.r][o.col] === '1');
+    }
+    sv.setAttribute('aria-label', lbl == null ? str.trim() : lbl);
+  };
+  return sv;
+}
+
+/* ---------- scoring engine (pure) ---------- */
+const Score = {
+  fresh() { return { sets: [0, 0], games: [0, 0], pts: [0, 0], server: 0, tb: false, tbFirst: 0, tbEnds: 0, ends: 0, over: false, winner: -1, hist: [], ev: [] }; },
+  server(m) {
+    if (!m.tb) return m.server;
+    const n = m.pts[0] + m.pts[1];
+    return (m.tbFirst + Math.floor((n + 1) / 2)) % 2;
+  },
+  side(m) { return (m.pts[0] + m.pts[1]) % 2; }, // 0 = right of the centre mark (deuce), 1 = left (ad)
+  endSet(m, p, viaTB) {
+    const g = m.games[0] + m.games[1];
+    m.hist.push([m.games[0], m.games[1]]);
+    m.sets[p]++; m.ev.push('set' + p);
+    if (viaTB) { m.server = 1 - m.tbFirst; m.ends = 1 - m.tbEnds; m.ev.push('ends'); m.tb = false; }
+    else { m.server = 1 - m.server; if (g % 2 === 1) { m.ends = 1 - m.ends; m.ev.push('ends'); } }
+    m.games = [0, 0]; m.pts = [0, 0];
+    if (m.sets[p] === 2) { m.over = true; m.winner = p; m.ev.push('match' + p); }
+  },
+  point(m0, p) {
+    const m = JSON.parse(JSON.stringify(m0));
+    m.ev = [];
+    if (m.over) return m;
+    m.pts[p]++;
+    const a = m.pts[p], b = m.pts[1 - p];
+    if (m.tb) {
+      if (a >= 7 && a - b >= 2) { m.games[p]++; Score.endSet(m, p, true); }
+      else if ((a + b) % 6 === 0) { m.ends = 1 - m.ends; m.ev.push('ends'); }
+    } else if (a >= 4 && a - b >= 2) {
+      m.games[p]++; m.pts = [0, 0]; m.ev.push('game' + p);
+      const ga = m.games[p], gb = m.games[1 - p], g = ga + gb;
+      if (ga >= 6 && ga - gb >= 2) Score.endSet(m, p, false);
+      else {
+        m.server = 1 - m.server;
+        if (g % 2 === 1) { m.ends = 1 - m.ends; m.ev.push('ends'); }
+        if (ga === 6 && gb === 6) { m.tb = true; m.tbFirst = m.server; m.tbEnds = m.ends; m.ev.push('tb'); }
+      }
+    }
+    return m;
+  },
+  label(m, who) {
+    if (m.tb) return String(m.pts[who]);
+    const a = m.pts[who], b = m.pts[1 - who];
+    if (a >= 3 && b >= 3) return a > b ? 'AD' : '40';
+    return ['0', '15', '30', '40'][Math.min(a, 3)];
+  },
+  call(m) {
+    if (m.over) return { ru: 'Гейм, сет и матч', en: 'game, set and match', tr: 'гейм, сет энд мэтч' };
+    const sv = Score.server(m), a = m.pts[sv], b = m.pts[1 - sv];
+    if (m.tb) {
+      const EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      const TR = ['зи́ро', 'уан', 'ту', 'сри', 'фор', 'файв', 'сикс', 'сэ́вен', 'эйт', 'найн', 'тен', 'иле́вен', 'туэлв'];
+      const e = n => EN[n] || String(n), t = n => TR[n] || String(n);
+      return a === b ? { ru: `${a} : ${b}`, en: e(a) + '-all', tr: t(a) + '-ол' } : { ru: `${a} : ${b}`, en: e(a) + '–' + e(b), tr: t(a) + ' — ' + t(b) };
+    }
+    if (a >= 3 && b >= 3) {
+      if (a === b) return { ru: 'Ровно', en: 'deuce', tr: 'дьюс' };
+      return a > b ? { ru: 'Больше', en: 'advantage, ad-in', tr: 'эдва́нтидж, эд-ин' } : { ru: 'Меньше', en: 'advantage, ad-out', tr: 'эдва́нтидж, эд-аут' };
+    }
+    const RU = ['ноль', 'пятнадцать', 'тридцать', 'сорок'], EN = ['love', 'fifteen', 'thirty', 'forty'], TR = ['лав', 'фифти́н', 'сёрти', 'фо́рти'];
+    if (a === b) {
+      if (a === 0) return { ru: 'Ноль — ноль', en: 'love-all', tr: 'лав-ол' };
+      return a === 1 ? { ru: 'По пятнадцати', en: 'fifteen-all', tr: 'фифти́н-ол' } : { ru: 'По тридцати', en: 'thirty-all', tr: 'сёрти-ол' };
+    }
+    return { ru: RU[a][0].toUpperCase() + RU[a].slice(1) + ' — ' + RU[b], en: EN[a] + '–' + EN[b], tr: TR[a] + ' — ' + TR[b] };
+  }
+};
+
+
+/* ---- 60-score.js ---- */
+/* ---------- live match score ---------- */
+function scoreSheet(onDone) {
+  const NAMES = ['Я', 'Соперник'];
+  let m = Score.fresh(), stack = [];
+  const cells = [0, 1].map(() => ({ srv: h('i', { class: 'tb-srv' }), sets: dotMatrix(1), games: dotMatrix(1), pts: dotMatrix(2) }));
+  const board = h('div', { class: 'tb-board' },
+    h('div', { class: 'tb-row tb-head', 'aria-hidden': 'true' }, h('span'), h('span', { text: 'Сеты' }), h('span', { text: 'Геймы' }), h('span', { text: 'Очки' })),
+    cells.map((c, i) => h('div', { class: 'tb-row' }, h('span', { class: 'tb-name' }, c.srv, NAMES[i]), c.sets, c.games, c.pts)));
+  const call = h('p', { class: 'sb-call', 'aria-live': 'polite' });
+  const note = h('p', { class: 'sb-note', 'aria-live': 'polite' });
+  const bMe = h('button', { type: 'button', class: 'btn btn--ball', text: 'Очко мне' });
+  const bOp = h('button', { type: 'button', class: 'btn', text: 'Очко сопернику' });
+  const first = segCtl([['0', 'Первым подаю я'], ['1', 'Первым подаёт соперник']], '0', k => { if (!stack.length) { m = Score.fresh(); m.server = +k; show(); } });
+  const undo = h('button', { type: 'button', class: 'btn btn--sm', text: 'Отменить очко' });
+  const again = confirmBtn('Начать заново', 'Точно заново?', 'btn btn--sm', () => { const sv = +first.get(); m = Score.fresh(); m.server = sv; stack = []; show(); });
+
+  const setsNow = () => m.hist.map(x => x.slice()).concat(m.games[0] + m.games[1] > 0 ? [m.games.slice()] : []);
+  function show() {
+    cells.forEach((c, i) => {
+      c.sets.set(m.sets[i], NAMES[i] + ', сеты: ' + m.sets[i]);
+      c.games.set(m.games[i], NAMES[i] + ', геймы: ' + m.games[i]);
+      c.pts.set(Score.label(m, i), NAMES[i] + ', очки: ' + Score.label(m, i));
+      c.srv.classList.toggle('on', !m.over && Score.server(m) === i);
+    });
+    call.textContent = Score.call(m).ru;
+    const parts = [];
+    for (const e of m.ev) {
+      if (e === 'game0') parts.push('Гейм твой.');
+      else if (e === 'game1') parts.push('Гейм соперника.');
+      else if (e === 'set0' || e === 'set1') { const hh = m.hist[m.hist.length - 1]; parts.push((e === 'set0' ? 'Сет твой' : 'Сет соперника') + `: ${hh[0]}:${hh[1]}.`); }
+      else if (e === 'tb') parts.push('6:6, тай-брейк: счёт цифрами, до 7 с разницей в два.');
+      else if (e === 'ends') parts.push('Смена сторон.');
+    }
+    if (m.over) parts.push(m.winner === 0 ? 'Матч твой.' : 'Матч за соперником.');
+    else parts.push((Score.server(m) === 0 ? 'Подаёшь ты, ' : 'Подаёт соперник, ') + (Score.side(m) === 0 ? 'справа' : 'слева') + ' от центральной метки.');
+    note.textContent = parts.join(' ');
+    bMe.disabled = bOp.disabled = m.over;
+    undo.disabled = !stack.length;
+    $$('button', first).forEach(b => { b.disabled = stack.length > 0; });
+  }
+  const play = p => { stack.push(m); if (stack.length > 600) stack.shift(); m = Score.point(m, p); show(); };
+  bMe.addEventListener('click', () => play(0));
+  bOp.addEventListener('click', () => play(1));
+  undo.addEventListener('click', () => { if (!stack.length) return; m = stack.pop(); m.ev = []; show(); });
+
+  const sh = openSheet({
+    title: 'Счёт матча',
+    body: [
+      h('div', { class: 'sb field s-hard' }, board, call, note, h('div', { class: 'sb-btns' }, bMe, bOp)),
+      h('div', { class: 'f', style: 'margin-top:14px' }, first),
+      h('div', { class: 'chips' }, undo, again),
+      h('p', { class: 'note', text: 'Матч из трёх сетов, при 6:6 в сете играется тай-брейк. Сохранить можно в любой момент: незаконченный сет запишется как есть.' })
+    ],
+    foot: h('button', { type: 'button', class: 'btn btn--ball', text: onDone ? 'Перенести счёт в запись' : 'Сохранить матч', onclick: () => {
+      const sets = setsNow();
+      if (!sets.length) { toast('Пока не сыгран ни один гейм'); return; }
+      sh.close(true);
+      if (onDone) onDone({ sets }); else logSheet(null, { type: 'match', score: { sets } });
+    } })
+  });
+  show();
+  return sh;
+}
+
+/* ---- 70-progress.js ---- */
+/* ---------- Прогресс ---------- */
+SCREENS.prog = () => {
+  const w4 = statWindow(28), streak = weekStreak();
+  const hd = header('Прогресс', `Целей плана: ${planDone()} из ${PLAN_TOTAL}`, 'hard');
+  hd.append(h('div', { class: 'hd-act' }, h('button', { type: 'button', class: 'btn', onclick: () => reportSheet() }, icon('share'), 'Отчёт тренеру')));
+  const main = h('main', { class: 'scr' });
+  main.append(h('div', { class: 'sec nums' },
+    h('div', null, h('b', null, ruH(w4.h), h('small', { text: ' ч' })), h('span', { text: 'на корте за 4 недели' })),
+    h('div', null, h('b', { text: String(w4.n) }), h('span', { text: plural(w4.n, 'тренировка', 'тренировки', 'тренировок') + ' за 4 недели' })),
+    h('div', null, h('b', { text: String(streak) }), h('span', { text: plural(streak, 'неделя', 'недели', 'недель') + ' подряд без пропуска' }))));
+  const W8 = weekly(8);
+  main.append(section('Часы на корте', null, W8.some(w => w.h > 0) ? hoursChart(W8)
+    : h('div', { class: 'empty' }, h('p', { text: 'График появится после первой записи в дневнике: по столбцу на каждую неделю.' }))));
+  main.append(skillsSection(), planSection(), matchesSection());
+  return { hd, main };
+};
+
+function weekLabel(w) {
+  const a = w.from, b = w.to;
+  return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MON[b.getMonth()]}` : `${a.getDate()} ${MONS[a.getMonth()]} – ${b.getDate()} ${MONS[b.getMonth()]}`;
+}
+function hoursChart(W8) {
+  const VW = 328, top = 24, base = 122, VH = 146;
+  const max = Math.max(0, ...W8.map(w => w.h));
+  const nice = max <= 2 ? 2 : max <= 4 ? 4 : max <= 6 ? 6 : Math.ceil(max / 2) * 2;
+  const slot = VW / W8.length, bw = Math.min(26, slot - 12);
+  const y = v => base - (v / nice) * (base - top);
+  const iMax = W8.reduce((bi, w, i) => (w.h > W8[bi].h ? i : bi), 0);
+  const total = W8.reduce((t, w) => t + w.h, 0);
+  const sv = s('svg', { viewBox: `0 0 ${VW} ${VH}`, role: 'img', 'aria-label': `Часы на корте по неделям, последние 8 недель. Всего ${ruH(total)} ч, больше всего ${ruH(max)} ч.` });
+  sv.append(
+    s('line', { class: 'ch-grid', x1: 0, x2: VW, y1: y(nice), y2: y(nice) }),
+    s('line', { class: 'ch-grid', x1: 0, x2: VW, y1: y(nice / 2), y2: y(nice / 2) }),
+    s('text', { class: 'ch-l', x: 0, y: y(nice) - 5, text: nice + ' ч' }),
+    s('text', { class: 'ch-l', x: 0, y: y(nice / 2) - 5, text: ruH(nice / 2) + ' ч' }));
+  const tip = h('div', { class: 'ch-tip', role: 'status' });
+  const box = h('div', { class: 'ch' }, sv, tip);
+  let pinned = -1;
+  const showTip = (i, rect) => {
+    const w = W8[i], r = rect.getBoundingClientRect(), b = box.getBoundingClientRect();
+    tip.textContent = `${weekLabel(w)}: ${ruH(w.h)} ч, ${w.n} ${plural(w.n, 'тренировка', 'тренировки', 'тренировок')}`;
+    const half = tip.offsetWidth / 2, cx = clamp(r.left + r.width / 2 - b.left, half, b.width - half);
+    tip.style.left = cx + 'px';
+    tip.style.top = (y(nice) / VH * b.height - 4) + 'px';
+    tip.classList.add('on');
+  };
+  W8.forEach((w, i) => {
+    const x = i * slot + (slot - bw) / 2;
+    sv.append(w.h > 0 ? s('rect', { class: 'ch-bar', x, y: y(w.h), width: bw, height: base - y(w.h) }) : s('rect', { class: 'ch-bar zero', x, y: base - 2, width: bw, height: 2 }));
+    if (w.h > 0 && (i === iMax || w.cur)) sv.append(s('text', { class: 'ch-v', x: x + bw / 2, y: y(w.h) - 5, 'text-anchor': 'middle', text: ruH(w.h) }));
+    sv.append(s('text', { class: 'ch-l', x: x + bw / 2, y: base + 16, 'text-anchor': 'middle', text: w.cur ? 'эта' : w.from.getDate() + '.' + pad(w.from.getMonth() + 1) }));
+    const hit = s('rect', { class: 'ch-hit', x: i * slot, y: 0, width: slot, height: base });
+    hit.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(i, hit); });
+    hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && pinned < 0) tip.classList.remove('on'); });
+    hit.addEventListener('click', () => { if (pinned === i) { pinned = -1; tip.classList.remove('on'); } else { pinned = i; showTip(i, hit); } });
+    sv.append(hit);
+  });
+  sv.append(s('line', { class: 'ch-ax', x1: 0, x2: VW, y1: base, y2: base }));
+  const table = h('details', { class: 'tbl' }, h('summary', { text: 'Показать таблицей' }),
+    h('table', { class: 't' }, h('thead', null, h('tr', null, h('th', { text: 'Неделя' }), h('th', { class: 'n', text: 'Часы' }), h('th', { class: 'n', text: 'Тренировок' }))),
+      h('tbody', null, W8.map(w => h('tr', null, h('td', { text: weekLabel(w) }), h('td', { class: 'n', text: ruH(w.h) }), h('td', { class: 'n', text: String(w.n) }))))));
+  return h('div', null, box, h('p', { class: 'note', text: 'Столбец — неделя с понедельника по воскресенье. Нажми на столбец, чтобы увидеть цифры.' }), table);
+}
+
+function skillsSection() {
+  const S = skillStats().filter(x => x.n);
+  if (!S.length) return section('Навыки', null, h('div', { class: 'empty' }, h('p', { text: 'Здесь появятся твои оценки по ударам. Ставь их в записи после тренировки: что отрабатывали и как получалось по шкале от 1 до 5.' })));
+  return section('Навыки', null, h('div', { class: 'rows' }, S.map(x => {
+    const trend = x.delta == null ? '' : x.delta > 0.15 ? ', выросло на ' + ru(x.delta) : x.delta < -0.15 ? ', снизилось на ' + ru(-x.delta) : ', без изменений';
+    const cells = [1, 2, 3, 4, 5].map(i => h('i', { class: x.cur >= i - .25 ? 'on' : x.cur >= i - .75 ? 'half' : '' }));
+    return h('div', { class: 'sk' },
+      h('span', { class: 'sk-n' }, x.t, h('small', { text: `оценок: ${x.n}${trend}` })),
+      h('span', { class: 'sk-m', role: 'img', 'aria-label': `${ru(x.cur)} из 5` }, cells),
+      h('span', { class: 'sk-d', text: ru(x.cur) }));
+  })), h('p', { class: 'note', text: 'Среднее по трём последним оценкам из дневника. Это твоя самооценка, а не измерение.' }));
+}
+
+function planSection() {
+  const m = planMap(), cur = curStage(), open = UI.planOpen != null ? UI.planOpen : cur;
+  const box = h('div', { class: 'rows' });
+  ST.forEach((x, si) => {
+    const n = x.g.filter((g, gi) => m['pl-' + si + '-' + gi]).length;
+    const det = h('details', { class: 'st' },
+      h('summary', null, h('span', { class: 'st-w' }, x.w, h('small', { text: 'недели' })), h('span', { class: 'st-t', text: x.t }), h('span', { class: 'st-n', text: n + ' из ' + x.g.length })),
+      h('div', { class: 'st-b' }, h('p', { text: x.d }), x.g.map((g, gi) => {
+        const id = 'pl-' + si + '-' + gi, cb = h('input', { type: 'checkbox', id: 'c-' + id });
+        cb.checked = !!m[id];
+        cb.addEventListener('change', () => { setPlan(id, cb.checked); UI.planOpen = si; setTimeout(() => render(true), reduced() ? 0 : 260); });
+        return h('label', { class: 'chk chk--goal', for: 'c-' + id }, cb, h('span', { class: 'chk-box', 'aria-hidden': 'true' }), h('span', { class: 'chk-t', text: g }));
+      })));
+    det.open = si === open;
+    det.addEventListener('toggle', () => { if (det.open) UI.planOpen = si; });
+    box.append(det);
+  });
+  return section('План на 12 недель', linkBtn('Глава в учебнике', () => openBook('training')), planBar(), h('div', { style: 'height:10px' }), box,
+    h('p', { class: 'note', text: 'Отмечай то, что уже получается. Сроки условные: у кого-то этап занимает две недели, у кого-то месяц.' }));
+}
+
+function matchesSection() {
+  const M = doneList().filter(x => x.type === 'match' && x.score && x.score.sets.length);
+  if (!M.length) return section('Матчи', linkBtn('Вести счёт', () => scoreSheet()), h('div', { class: 'empty' }, h('p', { text: 'Сыгранных на счёт матчей пока нет. Счёт можно вести по очкам прямо на корте или вписать итог после игры.' })));
+  const w = M.filter(x => matchWon(x.score) === true).length, l = M.filter(x => matchWon(x.score) === false).length;
+  return section('Матчи', linkBtn('Вести счёт', () => scoreSheet()),
+    h('p', { class: 'lead', style: 'margin-bottom:8px', text: `Побед: ${w}, поражений: ${l}` }),
+    h('div', { class: 'rows' }, M.slice(0, 6).map(logRow)));
+}
+
+/* ---------- report for the coach, by link ---------- */
+function buildReport(days, withNotes) {
+  const to = day0(new Date()), from = addDays(to, -days + 1);
+  const L = DB.sessions.filter(x => x.status === 'done' && sStart(x) >= from).sort(byStart).slice(-12);
+  return {
+    k: 'r', n: DB.profile.name.trim(), a: iso(from), b: iso(to),
+    s: L.map(x => [x.date, x.type, x.dur, (x.focus || []).join('.'), x.feel || 0, withNotes ? (x.note || '').slice(0, 120) : '', x.score && x.score.sets.length ? scoreStr(x.score) : '']),
+    hw: [DB.homework.filter(x => x.done).length, DB.homework.length, DB.homework.filter(x => !x.done).slice(0, 5).map(x => x.text.slice(0, 80))],
+    sk: skillStats().filter(x => x.n).map(x => [x.k, Math.round(x.cur * 10) / 10]),
+    pl: planDone()
+  };
+}
+function reportSheet() {
+  let days = 14, notes = '1';
+  const out = h('div');
+  const draw = () => {
+    const p = buildReport(days, notes === '1'), hrs = p.s.reduce((t, x) => t + x[2], 0) / 60;
+    out.textContent = '';
+    out.append(h('p', { class: 'lead', text: `${p.s.length} ${plural(p.s.length, 'тренировка', 'тренировки', 'тренировок')}, ${ruH(hrs)} ч. Домашка: ${p.hw[0]} из ${p.hw[1]}. План: ${p.pl} из ${PLAN_TOTAL}.` }),
+      linkBox(linkFor(p), 'Отчёт по теннису', `${p.n || 'Мой'} отчёт по теннису за ${days} ${plural(days, 'день', 'дня', 'дней')}`));
+  };
+  openSheet({
+    title: 'Отчёт тренеру',
+    body: [h('p', { class: 'note', style: 'margin:0 0 14px', text: 'Тренер откроет ссылку и увидит, что ты делал между занятиями: тренировки, домашку, оценки и план. Данные уходят только в самой ссылке.' }),
+      group('За какой срок', segCtl([['7', 'Неделя'], ['14', 'Две недели'], ['28', 'Четыре недели']], '14', k => { days = +k; draw(); })),
+      group('Заметки из дневника', segCtl([['1', 'Показывать'], ['0', 'Скрыть']], '1', k => { notes = k; draw(); })),
+      out]
+  });
+  draw();
+}
+function reportView(p) {
+  const S = Array.isArray(p.s) ? p.s.filter(x => Array.isArray(x) && validDate(x[0])).slice(0, 12) : [];
+  const hw = Array.isArray(p.hw) ? p.hw : [0, 0, []];
+  const hrs = S.reduce((t, x) => t + (+x[2] || 0), 0) / 60;
+  const name = String(p.n || '').slice(0, 40);
+  const body = [
+    h('p', { class: 'lead', text: (name ? name + ': ' : '') + (validDate(p.a) && validDate(p.b) ? `с ${fmtDay(p.a)} по ${fmtDay(p.b)}` : 'отчёт ученика') }),
+    h('div', { class: 'nums', style: 'margin-bottom:18px' },
+      h('div', null, h('b', { text: String(S.length) }), h('span', { text: plural(S.length, 'тренировка', 'тренировки', 'тренировок') })),
+      h('div', null, h('b', null, ruH(hrs), h('small', { text: ' ч' })), h('span', { text: 'на корте' })),
+      h('div', null, h('b', { text: (+hw[0] || 0) + '/' + (+hw[1] || 0) }), h('span', { text: 'домашка' })))
+  ];
+  if (S.length) body.push(h('div', { class: 'rows' }, S.slice().reverse().map(x => {
+    const d = parseD(x[0]), ty = TYPES[x[1]] ? x[1] : 'solo';
+    const focus = String(x[3] || '').split('.').map(k => SKILL[k]).filter(Boolean).join(', ').toLowerCase();
+    return h('div', { class: 'row' },
+      h('span', { class: 'row-d' }, h('b', { text: String(d.getDate()) }), h('span', { text: WD[d.getDay()] })),
+      h('span', { class: 'row-b' }, h('span', { class: 'row-t' }, typeMark(ty), TYPES[ty].l, x[6] ? h('span', { class: 'tag', text: String(x[6]).slice(0, 30) }) : null),
+        h('span', { class: 'row-m', text: [fmtDur(+x[2] || 0), focus, +x[4] ? 'нагрузка ' + FEEL[clamp(+x[4], 1, 5) - 1] : ''].filter(Boolean).join(', ') }),
+        x[5] ? h('span', { class: 'row-m', text: String(x[5]).slice(0, 140) }) : null),
+      h('span'));
+  })));
+  else body.push(h('div', { class: 'empty' }, h('p', { text: 'За этот срок записей нет.' })));
+  const open = Array.isArray(hw[2]) ? hw[2].slice(0, 5) : [];
+  if (open.length) body.push(h('div', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: 'Не сделано' })), h('ul', { class: 'pts' }, open.map(t => h('li', { text: String(t).slice(0, 100) })))));
+  const sk = Array.isArray(p.sk) ? p.sk.filter(x => Array.isArray(x) && SKILL[x[0]]) : [];
+  if (sk.length) body.push(h('div', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: 'Самооценка' })), h('div', { class: 'rows' }, sk.map(x => {
+    const cur = clamp(+x[1] || 0, 0, 5);
+    return h('div', { class: 'sk' }, h('span', { class: 'sk-n', text: SKILL[x[0]] }),
+      h('span', { class: 'sk-m', role: 'img', 'aria-label': ru(cur) + ' из 5' }, [1, 2, 3, 4, 5].map(i => h('i', { class: cur >= i - .25 ? 'on' : cur >= i - .75 ? 'half' : '' }))),
+      h('span', { class: 'sk-d', text: ru(cur) }));
+  }))));
+  body.push(h('p', { class: 'note', style: 'margin-top:14px', text: `План на 12 недель: отмечено ${clamp(+p.pl || 0, 0, PLAN_TOTAL)} из ${PLAN_TOTAL}.` }));
+  openSheet({
+    title: 'Отчёт ученика', body,
+    foot: h('button', { type: 'button', class: 'btn btn--ball', text: 'Выдать задание в ответ', onclick: () => coachSheet(name) }),
+    onClose: afterLink
+  });
+}
+
+/* ---- 80-book.js ---- */
+/* ---------- Учебник: the textbook lives next to the app as index.html ---------- */
+const BOOK_URL = 'index.html';
+SCREENS.book = () => {
+  const b = bookGet(), read = b.read || {}, n = CH.filter(c => read[c.id]).length;
+  const hd = header('Учебник', n ? `Пройдено ${n} из ${CH.length}` : 'Десять глав с тренажёрами', 'grass');
+  const main = h('main', { class: 'scr' });
+  main.append(h('div', { class: 'sec rows' }, CH.map((c, i) => h('button', { type: 'button', class: 'bk' + (read[c.id] ? ' done' : ''), onclick: () => openBook(c.id) },
+    h('span', { class: 'bk-n', text: String(i + 1) }),
+    h('span', { class: 'bk-b' }, h('b', { text: c.t }), h('small', { text: c.d })),
+    h('span', { class: 'bk-m', text: read[c.id] ? 'пройдено' : c.m })))));
+  if (b.quiz) main.append(h('p', { class: 'note', text: `Лучший результат в проверке: ${b.quiz} из 18.` }));
+  return { hd, main };
+};
+function openBook(id) {
+  const title = (CH.find(c => c.id === id) || {}).t || 'Учебник';
+  const frame = h('iframe', { src: BOOK_URL + '#' + id, title: 'Учебник: ' + title });
+  const close = () => { document.removeEventListener('keydown', onKey); el.remove(); document.body.classList.remove('lock'); render(true); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const el = h('div', { class: 'reader', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Учебник' },
+    h('div', { class: 'reader-bar' },
+      h('button', { type: 'button', class: 'btn btn--sm', onclick: close }, icon('back'), 'В приложение'),
+      h('b', { text: 'Учебник' }),
+      h('a', { class: 'btn btn--sm', href: BOOK_URL + '#' + id, target: '_blank', rel: 'noopener', text: 'Отдельно' })),
+    frame);
+  document.addEventListener('keydown', onKey);
+  document.body.append(el);
+  document.body.classList.add('lock');
+}
+
+/* ---- 85-coach.js ---- */
+/* ---------- menu ---------- */
+function menuSheet() {
+  const name = inp({ placeholder: 'Как тебя зовут', maxlength: 40, autocomplete: 'given-name' }, DB.profile.name);
+  name.addEventListener('input', () => { DB.profile.name = name.value.trim(); save(); });
+  const hand = segCtl([['R', 'Правша'], ['L', 'Левша']], bookGet().hand || DB.profile.hand, k => { DB.profile.hand = k; save(); bookSet('hand', k); });
+  const item = (t, sub, fn) => h('button', { type: 'button', onclick: fn }, h('span', null, t, sub ? h('small', { text: sub }) : null), icon('chev'));
+  const sh = openSheet({
+    title: 'Ещё',
+    body: [
+      field('Имя', name),
+      group('Игровая рука', hand, 'От неё зависят картинки хватов и ударов в учебнике.'),
+      h('div', { class: 'menu' },
+        item('Я тренер', 'Выдать ученику задание и следующее занятие одной ссылкой', () => { sh.close(true); coachSheet(); }),
+        item('Отчёт тренеру', 'Отправить ссылку с тренировками, домашкой и планом', () => { sh.close(true); reportSheet(); }),
+        DB.demo
+          ? item('Убрать пример', 'Начать с чистого листа', () => { DB = blank(); DB.started = true; save(); sh.close(true); curTab = 'today'; render(); toast('Пример убран'); })
+          : item('Показать пример', 'Выдуманный ученик на шестой неделе. Твои данные будут заменены', () => exampleConfirm(sh))),
+      h('div', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: 'О прототипе' })),
+        h('p', { text: 'Это прототип для проверки идеи. Всё, что ты вводишь, хранится только в этом браузере и никуда не отправляется. Ссылки-приглашения, задания и отчёты несут данные прямо в себе.' }),
+        h('p', { style: 'font-weight:600;margin-bottom:6px', text: 'В приложении из App Store появится:' }),
+        h('ul', { class: 'pts' },
+          h('li', { text: 'тренировка с Apple Watch сама попадает в дневник из «Здоровья»;' }),
+          h('li', { text: 'счёт матча с часов;' }),
+          h('li', { text: 'напоминания о тренировке и домашке;' }),
+          h('li', { text: 'один аккаунт на телефоне и на часах, данные не теряются при смене устройства.' }))),
+      h('div', { class: 'chips', style: 'margin-top:8px' }, confirmBtn('Стереть мои данные', 'Точно стереть всё?', 'btn btn--sm danger', () => { DB = blank(); DB.started = true; save(); sh.close(true); curTab = 'today'; render(); toast('Данные стёрты'); }))
+    ]
+  });
+}
+function exampleConfirm(parent) {
+  const has = DB.sessions.length || DB.homework.length;
+  const run = () => { DB = makeDemo(); save(); parent.close(true); curTab = 'today'; render(); toast('Показан пример'); };
+  if (!has) { run(); return; }
+  const sh = openSheet({
+    title: 'Заменить данные?',
+    body: h('p', { class: 'lead', text: 'Пример заменит твои тренировки и домашку в этом браузере. Вернуть их будет нельзя.' }),
+    foot: [h('button', { type: 'button', class: 'btn', text: 'Оставить мои', onclick: () => sh.close(true) }),
+      h('button', { type: 'button', class: 'btn btn--ball', text: 'Показать пример', onclick: () => { sh.close(true); run(); } })]
+  });
+}
+
+/* ---------- coach: an assignment that travels by link ---------- */
+function coachSheet(student) {
+  const tasks = [];
+  const coach = inp({ placeholder: 'Как подписать задание', maxlength: 40 }, DB.profile.name);
+  const who = inp({ placeholder: 'Необязательно', maxlength: 40 }, student || '');
+  const msg = area({ placeholder: 'На что обратить внимание', rows: 2, maxlength: 280 });
+  const t1 = addDays(new Date(), 2);
+  const date = inp({ type: 'date' }, iso(t1)), time = inp({ type: 'time', step: 300 }, '18:00');
+  const dur = stepCtl(60, 15, 240, 15, fmtDur, null, 'Длительность');
+  const place = inp({ placeholder: 'Клуб, корт или адрес', maxlength: 80 }, known('place').pop() || '');
+  const nextBox = h('div', { hidden: true }, h('div', { class: 'f-row' }, field('День', date), field('Начало', time)), group('Сколько длится', dur), field('Где', place));
+  const next = segCtl([['0', 'Не указывать'], ['1', 'Указать']], '0', k => { nextBox.hidden = k !== '1'; });
+  const out = h('div', { 'aria-live': 'polite' });
+  const sh = openSheet({
+    title: 'Задание ученику',
+    body: [
+      h('p', { class: 'note', style: 'margin:0 0 14px', text: 'Собери задание после занятия и отправь ссылку в мессенджере. Ученик откроет её и одним нажатием добавит домашку и следующее занятие к себе.' }),
+      h('div', { class: 'f-row' }, field('Тренер', coach), field('Ученик', who)),
+      h('div', { class: 'f', role: 'group', 'aria-label': 'Задания' }, h('span', { class: 'f-l', text: 'Задания до следующего раза' }), taskBuilder(tasks, 'Своё упражнение')),
+      field('Комментарий', msg),
+      group('Следующее занятие', next), nextBox, out
+    ],
+    foot: h('button', { type: 'button', class: 'btn btn--ball', text: 'Собрать ссылку', onclick: () => {
+      const pendingText = $('.addline .inp', sh.el).value.trim();
+      if (pendingText) { tasks.push([pendingText, '']); $('.addline .inp', sh.el).value = ''; }
+      if (!tasks.length && next.get() !== '1' && !msg.value.trim()) { toast('Добавь хотя бы одно задание'); return; }
+      const p = { k: 'a', id: uid(), c: coach.value.trim(), st: who.value.trim(), t: tasks.slice(0, 10), m: msg.value.trim() };
+      if (next.get() === '1' && date.value && time.value) p.x = { d: date.value, t: time.value, u: dur.get(), p: place.value.trim() };
+      const text = `${p.c ? p.c + ': з' : 'З'}адание по теннису${p.st ? ' для ' + p.st : ''}, ${p.t.length} ${plural(p.t.length, 'пункт', 'пункта', 'пунктов')}.`;
+      out.textContent = '';
+      out.append(h('p', { class: 'lead', style: 'margin-top:6px', text: 'Ссылка готова' }), linkBox(linkFor(p), 'Задание по теннису', text));
+      out.scrollIntoView({ block: 'end', behavior: reduced() ? 'auto' : 'smooth' });
+    } })
+  });
+}
+function assignView(p) {
+  const T = Array.isArray(p.t) ? p.t.filter(t => Array.isArray(t) && t[0]).slice(0, 10).map(t => [String(t[0]).slice(0, 140), String(t[1] || '').slice(0, 60)]) : [];
+  const coach = String(p.c || '').slice(0, 40), nx = p.x && validDate(p.x.d) && validTime(p.x.t) ? p.x : null;
+  const seen = p.id && DB.seen[p.id];
+  const body = [h('p', { class: 'lead', text: (coach ? coach + ' прислал' : 'Тренер прислал') + ' задание' + (p.st ? ' для ' + String(p.st).slice(0, 40) : '') })];
+  if (p.m) body.push(h('p', { text: String(p.m).slice(0, 280) }));
+  if (T.length) body.push(h('ul', { class: 'lst' }, T.map(t => h('li', null, h('span', null, t[0], t[1] ? h('small', { text: 'цель: ' + t[1] }) : null), h('span')))));
+  if (nx) {
+    const d = parseD(nx.d);
+    body.push(h('dl', { class: 'dl' },
+      h('div', null, h('dt', { text: 'Следующее занятие' }), h('dd', { text: cap(relDay(nx.d) || WD[d.getDay()] + ', ' + fmtDay(nx.d)) + ' в ' + nx.t + ', ' + fmtDur(clamp(+nx.u || 60, 15, 240)) })),
+      nx.p ? h('div', null, h('dt', { text: 'Где' }), h('dd', { text: String(nx.p).slice(0, 80) })) : null));
+  }
+  const sh = openSheet({
+    title: 'Задание от тренера', body,
+    foot: h('button', { type: 'button', class: 'btn btn--ball', disabled: seen ? true : null, text: seen ? 'Уже добавлено' : 'Добавить к себе', onclick: () => {
+      DB.started = true;
+      T.forEach(t => DB.homework.push({ id: uid(), text: t[0], goal: t[1], from: 'coach', done: false }));
+      if (nx) DB.sessions.push({ id: uid(), type: 'lesson', date: nx.d, time: nx.t, dur: clamp(+nx.u || 60, 15, 240), place: String(nx.p || '').slice(0, 80), with: coach, note: '', status: 'planned' });
+      if (p.id) DB.seen[String(p.id).slice(0, 24)] = 1;
+      sh.close(true); curTab = 'today'; save(); render();
+      toast(`Добавлено: заданий ${T.length}${nx ? ', занятие в расписании' : ''}`);
+    } }),
+    onClose: afterLink
+  });
+}
+
+/* ---- 90-boot.js ---- */
+/* ---------- first launch ---------- */
+function welcomeSheet() {
+  const name = inp({ placeholder: 'Необязательно', maxlength: 40, autocomplete: 'given-name' }, DB.profile.name);
+  const start = demo => {
+    const n = name.value.trim();
+    if (demo) DB = makeDemo(); else { DB.started = true; DB.profile.name = n; }
+    save(); sh.close(true); render();
+    if (demo) toast('Это пример. Свои данные начнёшь по кнопке вверху.');
+  };
+  const sh = openSheet({
+    title: 'Теннис с нуля',
+    body: [
+      h('p', { class: 'lead', text: 'Дневник первого года в теннисе: расписание, записи после тренировок, домашка от тренера, прогресс и учебник в одном месте.' }),
+      h('ul', { class: 'pts' },
+        h('li', { text: 'После занятия записываешь, что отрабатывали и как получалось.' }),
+        h('li', { text: 'Тренер присылает задание ссылкой, оно попадает в твою домашку.' }),
+        h('li', { text: 'План на 12 недель показывает, что уже выходит и что дальше.' })),
+      field('Как тебя зовут', name),
+      h('p', { class: 'note', text: 'Это прототип: данные хранятся только в этом браузере.' })
+    ],
+    foot: [h('button', { type: 'button', class: 'btn', text: 'Посмотреть на примере', onclick: () => start(true) }),
+      h('button', { type: 'button', class: 'btn btn--ball', text: 'Начать', onclick: () => start(false) })],
+    onClose: () => { if (!DB.started) { DB.started = true; save(); } }
+  });
+}
+function afterLink() { if (!DB.started) welcomeSheet(); }
+
+/* ---------- links ---------- */
+function openPayload(p) {
+  if (!p || typeof p !== 'object') { toast('Ссылка повреждена'); afterLink(); return; }
+  if (p.k === 'i') inviteView(p);
+  else if (p.k === 'a') assignView(p);
+  else if (p.k === 'r') reportView(p);
+  else { toast('Не знаю такую ссылку'); afterLink(); }
+}
+function readHash() {
+  const hsh = location.hash || '';
+  const mx = /^#x=([\w-]+)/.exec(hsh);
+  const coach = /^#coach\b/.test(hsh), demo = coach || /^#demo\b/.test(hsh);
+  if (!mx && !demo) return false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* history unavailable */ }
+  closeAllSheets();
+  if (demo) {
+    if (!DB.sessions.length && !DB.homework.length) { DB = makeDemo(); save(); }
+    render();
+    if (coach) coachSheet();
+    return true;
+  }
+  render();
+  openPayload(dec(mx[1]));
+  return true;
+}
+
+/* ---------- boot ---------- */
+load();
+if (!readHash()) {
+  render();
+  if (!DB.started) welcomeSheet();
+}
+window.addEventListener('hashchange', () => { readHash(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('.sheet-bg') && !$('.reader')) render(true); });
+
+})();
+</script>
+</body>
+</html>
